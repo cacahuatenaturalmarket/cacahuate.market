@@ -98,11 +98,6 @@
           "id": "entrenuts-aceites",
           "title": "Entrenuts",
           "desc": "Aceite de coco neutro para cocina saludable."
-        },
-        {
-          "id": "situ-natural",
-          "title": "Situ Natural",
-          "desc": "Aceites puros para el cuidado natural de tu piel y cabello."
         }
       ]
     },
@@ -111,11 +106,6 @@
       "title": "Alfajores",
       "desc": "Alfajores sin gluten con sabores intensos y combinaciones únicas, ideales para una colación energética.",
       "subcategories": [
-        {
-          "id": "celi-energy",
-          "title": "Celi Energy",
-          "desc": "Alfajores sin gluten con sabores intensos y combinaciones únicas, ideales para una colación energética."
-        },
         {
           "id": "ceral-alfajores",
           "title": "Ceral",
@@ -186,11 +176,6 @@
           "desc": "Barritas raw y veganas a base de dátiles, frutos secos y cacao. Libres de gluten y sin azúcar agregada."
         },
         {
-          "id": "lule-muu-barritas",
-          "title": "Lule Muu",
-          "desc": "Barritas de arroz crujientes y ligeras, con un mix de semillas y deliciosas coberturas de sabores."
-        },
-        {
           "id": "wik-taste",
           "title": "Wik Taste",
           "desc": "Golosinas saludables a base de quinoa inflada, ideales para un antojo ligero y sin culpas."
@@ -223,18 +208,6 @@
           "id": "angiola",
           "title": "Angiola",
           "desc": "Budines tiernos y esponjosos, completamente libres de gluten, ideales para cualquier momento del día."
-        }
-      ]
-    },
-    {
-      "id": "cafe",
-      "title": "Cafés",
-      "desc": "Calidad y tradición en café tostado",
-      "subcategories": [
-        {
-          "id": "cafe-cinco-hispanos",
-          "title": "Cinco Hispanos",
-          "desc": "Calidad y tradición en café tostado"
         }
       ]
     },
@@ -1088,14 +1061,6 @@
         ],
         "desc": "Antiinflamatorio, antiespasmódico y digestivo, alivia dolores estomacales, cólicos y nerviosismo.",
         "price": 1200
-      },
-      {
-        "name": "Centella Asiática",
-        "img": [
-          "https://i.imgur.com/OyoFT4s.jpeg"
-        ],
-        "desc": "Reconocida por sus propiedades cicatrizantes, regeneradoras y circulatorias, usada para heridas, varices y celulitis.",
-        "price": 2000
       },
       {
         "name": "Cola de Caballo 50grs",
@@ -1999,72 +1964,6 @@
         ],
         "desc": "Una selección exclusiva de los mejores frutos secos: Nuez, Almendra, Avellana y Castaña de cajú. Ideal para paladares exigentes y un aporte superior de nutrientes.",
         "price": 3000
-      }
-    ],
-    "situ-natural": [
-      {
-        "name": "Aceite de Almendras",
-        "img": [
-          "https://i.ibb.co/ns79NdT9/SITU-ACEITE-DE-ALMENDRAS-2.png"
-        ],
-        "desc": "Un clásico de la hidratación suave y efectiva. Perfecto para todo tipo de piel, especialmente las más sensibles, este aceite emoliente suaviza, nutre y protege la piel de la resequedad, dejándola tersa y elástica.",
-        "price": 9800
-      },
-      {
-        "name": "Aceite de Argán",
-        "img": [
-          "https://i.ibb.co/ZzwcqMD9/SITU-ACEITE-DE-ARGAN.png"
-        ],
-        "desc": "Conocido como el \"oro líquido\", es un tratamiento intensivo para el cabello y la piel seca. Rico en nutrientes y antioxidantes, repara las puntas abiertas, controla el frizz y devuelve el brillo y la vitalidad.",
-        "price": 9800
-      },
-      {
-        "name": "Aceite de Citronela",
-        "img": [
-          "https://i.ibb.co/svVq8206/SITU-ACEITE-DE-CITRONELA.png"
-        ],
-        "desc": "Tu protector natural al aire libre. Reconocido por su eficaz acción como repelente de insectos, su aroma cítrico y fresco es perfecto para mantener alejados a los mosquitos de forma natural.",
-        "price": 9800
-      },
-      {
-        "name": "Aceite de Eucalipto",
-        "img": [
-          "https://i.ibb.co/JRB7h43b/SITU-EUCALIPTO.png"
-        ],
-        "desc": "Ideal para el bienestar respiratorio. Usado en masajes en el pecho y la espalda o en vaporizadores, su aroma refrescante ayuda a descongestionar las vías respiratorias y a crear una atmósfera de alivio.",
-        "price": 9800
-      },
-      {
-        "name": "Aceite de Jojoba",
-        "img": [
-          "https://i.ibb.co/5Wp8Gy49/SITU-JOJOBA.png"
-        ],
-        "desc": "El equilibrante perfecto para tu piel. Su composición es muy similar al sebo natural, lo que le permite regular la producción de grasa en pieles oleosas y, a la vez, hidratar profundamente las pieles secas.",
-        "price": 9800
-      },
-      {
-        "name": "Aceite de Palta",
-        "img": [
-          "https://i.ibb.co/Cp3RJ4LV/SITU-PALTA.png"
-        ],
-        "desc": "Un concentrado de nutrición para la piel y el cabello más exigentes. Su alta penetración lo hace ideal para combatir la sequedad extrema, aportando vitaminas y ácidos grasos que restauran la elasticidad y el brillo.",
-        "price": 9800
-      },
-      {
-        "name": "Aceite de Ricino",
-        "img": [
-          "https://i.ibb.co/ccXrw1Ry/SITU-RICINO.png"
-        ],
-        "desc": "El secreto para unas pestañas y cejas más largas y densas. Su uso regular fortalece los folículos pilosos, estimulando el crecimiento no solo de pestañas y cejas, sino también del cabello, aportando vigor y salud.",
-        "price": 9800
-      },
-      {
-        "name": "Aceite de Rosa Mosqueta",
-        "img": [
-          "https://i.ibb.co/Vp5rbnzt/SITU-ROSA-MOSQUETA.png"
-        ],
-        "desc": "Ideal para el cuidado facial y corporal. Este aceite es célebre por su capacidad para regenerar los tejidos de la piel, ayudando a atenuar visiblemente cicatrices, estrías y manchas, a la vez que proporciona una hidratación profunda.",
-        "price": 9800
       }
     ],
     "vita-biosa": [
@@ -3290,57 +3189,7 @@
         "price": 5200
       }
     ],
-    "d&d-pan": [
-      {
-        "name": "Pan Multicereal D&D (420g)",
-        "img": [
-          "https://www.dydpanificados.com.ar/wp-content/uploads/2018/10/DYD_PAN_MULTICEREAL_001_v2-550x550.jpg"
-        ],
-        "desc": "Para los que buscan un extra de sabor y textura, este pan multicereal es la elección ideal. Combina la suavidad de la masa con una mezcla de semillas y granos que aportan un toque crujiente y un perfil nutricional superior, rico en fibras y Omega 3 y 9. Con 0% grasas trans, es perfecto para sándwiches gourmet o tostadas que te llenarán de energía y nutrientes para empezar bien el día."
-      }
-    ],
-    "celi-energy": [
-      {
-        "name": "Alfajor de Algarroba y Zapallo Celienergy (50g)",
-        "img": [
-          "https://thefoodmarketar.vtexassets.com/arquivos/ids/164353/222856_alfajor-celienergy-algarroba-zapallo-y-relleno-de-dulce-de-leche-x-50-g_imagen-1.jpg?v=638852607597570000"
-        ],
-        "desc": "Este alfajor ofrece una combinación de sabores única y nutritiva, ideal para una colación saludable. Sus tapas están elaboradas con harina de algarroba y zapallo, creando una base con un dulzor natural y un extra de fibra. Relleno de cremoso dulce de leche y bañado en chocolate, es un postre libre de gluten que equilibra a la perfección lo delicioso con lo funcional, perfecto para darte un gusto sin culpas.",
-        "price": 2700
-      },
-      {
-        "name": "Alfajor de Avellana Blanco Celienergy (50g)",
-        "img": [
-          "https://thefoodmarketar.vtexassets.com/arquivos/ids/164356/222859_alfajor-de-avellana-blanco-celienergy-relleno-de-dulce-de-membrillo-x-50-g_imagen-1.jpg?v=638852612904930000"
-        ],
-        "desc": "Este alfajor combina la delicadeza de las avellanas con la cremosidad del chocolate blanco. Las tapas, elaboradas a base de avellanas, le confieren un sabor suave y una textura delicada que armoniza a la perfección con el relleno de dulce de leche. La cobertura de chocolate blanco añade un toque dulce y sedoso, creando una golosina sin gluten, elegante y perfecta para acompañar un café.",
-        "price": 2700
-      },
-      {
-        "name": "Alfajor de Avellana Negro Celienergy (50g)",
-        "img": [
-          "https://thefoodmarketar.vtexassets.com/arquivos/ids/164355/222858_alfajor-de-avellana-negro-celienergy-relleno-de-dulce-de-membrillo-x-50-g_imagen-1.jpg?v=638852610893570000"
-        ],
-        "desc": "Para los amantes del chocolate intenso, este alfajor es la opción perfecta. Sus tapas, hechas a base de avellanas, se rellenan con un suave dulce de leche y se cubren completamente con un baño de exquisito chocolate negro. Esta combinación crea un sabor profundo y una textura irresistible. Al ser libre de gluten, es un postre apto para celíacos que buscan un capricho chocolatoso y de alta calidad.",
-        "price": 2700
-      },
-      {
-        "name": "Alfajor de Maní Celienergy (50g)",
-        "img": [
-          "https://acdn-us.mitiendanube.com/stores/093/780/products/1000272154-9ef5f754eea2459bd717537156017968-480-0.jpg"
-        ],
-        "desc": "Este alfajor es un clásico irresistible para los fanáticos del maní (cacahuete). Sus tapas, con un intenso sabor a maní, se unen con un generoso relleno de dulce de leche y se bañan en chocolate, creando la combinación perfecta de dulce y salado. Es una bomba de sabor y energía, libre de gluten, ideal para una merienda sustanciosa o para recuperar fuerzas después de una actividad física.",
-        "price": 2700
-      },
-      {
-        "name": "Alfajor de Nuez Celienergy (50g)",
-        "img": [
-          "https://thefoodmarketar.vtexassets.com/arquivos/ids/164354/222857_alfajor-de-nuez-celienergy-relleno-de-dulce-de-leche-x-50-g_imagen-1.jpg?v=638852609320600000s"
-        ],
-        "desc": "Disfruta de una experiencia gourmet con este alfajor sin gluten, cuyas tapas están elaboradas a base de nuez. Este fruto seco le aporta una textura húmeda, un sabor intenso y una dosis de grasas saludables. El clásico relleno de dulce de leche se complementa a la perfección con el sabor de la nuez, todo cubierto por una fina capa de chocolate. Es el snack ideal para recargar energías con un toque sofisticado.",
-        "price": 2700
-      }
-    ],
+    "d&d-pan": [],
     "crelech": [
       {
         "name": "Alfajor Light Crelech (32g)",
@@ -3388,51 +3237,11 @@
         "price": 2500
       },
       {
-        "name": "Alfajor de Dulce de Leche y Frutilla Dantelli (60g)",
-        "img": [
-          "https://acdn-us.mitiendanube.com/stores/093/780/products/dantellidulcedelecheyfrutilla-5f4debc16c35e830dc17559163264377-1024-1024.jpg"
-        ],
-        "desc": "¿Por qué elegir cuando puedes tener ambos? Este alfajor sin gluten combina lo mejor de dos mundos con un doble relleno: por un lado, el clásico y cremoso dulce de leche, y por el otro, el vibrante y frutal dulce de frutilla. Cubierto con chocolate semiamargo, cada mordida es una sorpresa de sabores que se complementan a la perfección, ofreciendo una experiencia única.",
-        "price": 2000
-      },
-      {
         "name": "Alfajor de Pasta de Avellanas con Chocolate Semiamargo Dantelli (60g)",
         "img": [
           "https://http2.mlstatic.com/D_NQ_NP_673261-MLA89082298063_072025-O.webp"
         ],
         "desc": "Este alfajor sin gluten está especialmente diseñado para los fanáticos de las avellanas. Un suave bizcocho de cacao alberga un intenso y cremoso relleno de pasta de avellanas, evocando el sabor de los mejores chocolates europeos. La cobertura de chocolate semiamargo realza aún más las notas de la avellana, convirtiéndolo en un postre sofisticado e irresistible.",
-        "price": 2500
-      },
-      {
-        "name": "Alfajor Peque de Cacao Intenso y Dulce de Leche Dantelli (45g)",
-        "img": [
-          "https://acdn-us.mitiendanube.com/stores/093/780/products/picsart_24-07-17_10-01-39-450-b806d31f79ac68964b17230404187136-640-0.png"
-        ],
-        "desc": "El alfajor \"Peque\" es la opción ideal para quienes buscan un sabor a cacao más intenso en un tamaño más pequeño. Este bizcocho, con un potente sabor a chocolate y relleno de dulce de leche, está cubierto con un baño de chocolate semiamargo. A pesar de su tamaño reducido, cada bocado es una explosión de sabor chocolatoso, perfecto para un antojo rápido, libre de gluten y lleno de carácter.",
-        "price": 2000
-      },
-      {
-        "name": "Alfajor Premium de Almendras y Dulce de Leche Dantelli (60g)",
-        "img": [
-          "https://http2.mlstatic.com/D_NQ_NP_889153-MLU74396987213_022024-O.webp"
-        ],
-        "desc": "Elevando el concepto de alfajor, esta versión premium sin gluten utiliza harina de almendras para lograr un bizcocho increíblemente húmedo, denso y sabroso. El relleno de dulce de leche de primera calidad se funde a la perfección con la delicada textura de las tapas, todo bañado en un intenso chocolate semiamargo. Es una opción gourmet para un paladar exigente.",
-        "price": 2000
-      },
-      {
-        "name": "Alfajor Premium de Almendras, Café y Avellanas Dantelli (60g)",
-        "img": [
-          "https://dieteticaviamonte.com.ar/wp-content/uploads/2024/03/IMG-20240311-WA0014.jpg"
-        ],
-        "desc": "Esta es la máxima expresión del alfajor gourmet, diseñado para una experiencia de sabor compleja y adulta. El bizcocho, elaborado con harina de almendras, se rellena con una intensa crema de café y avellanas. La cobertura de chocolate semiamargo une todos los sabores, creando un postre sin gluten con notas tostadas y un aroma increíble, ideal para maridar con un buen café.",
-        "price": 2500
-      },
-      {
-        "name": "Alfajor Triple de Dulce de Leche y Mousse de Vainilla Dantelli (70g)",
-        "img": [
-          "https://http2.mlstatic.com/D_932801-MLA84313732458_052025-C.jpg"
-        ],
-        "desc": "Para los verdaderamente golosos, este alfajor triple sin gluten es la máxima indulgencia. Consta de tres capas de suave bizcocho intercaladas con dos abundantes rellenos: uno de cremoso dulce de leche y otro de delicada mousse de vainilla. Todo el conjunto está cubierto por un intenso baño de chocolate semiamargo, creando una experiencia de sabor y textura inigualable y muy sustanciosa.",
         "price": 2500
       }
     ],
@@ -3452,14 +3261,6 @@
         ],
         "desc": "Este alfajor sin T.A.C.C. es una golosina fresca y frutal, ideal para una merienda ligera. Presenta un relleno liviano de mousse de fresas con un toque justo de dulzura, todo cubierto por una delicada capa de chocolate. Es la opción perfecta para quienes buscan un sabor diferente al clásico dulce de leche, en una presentación apta para celíacos.",
         "price": 2800
-      },
-      {
-        "name": "Alfajor Mousse de Vainilla Cerro Azul (50g)",
-        "img": [
-          "https://i0.wp.com/alfajorescerroazul.com/wp-content/uploads/2023/12/Alfajor-Vainilla-min-1.png?w=832&ssl=1"
-        ],
-        "desc": "Disfruta de la suavidad y el sabor clásico de la vainilla en este alfajor sin gluten. Su relleno etéreo de mousse de vainilla se combina a la perfección con la cobertura de chocolate, creando una experiencia delicada y reconfortante. Es un producto 100% natural, ideal para acompañar un café o para un postre ligero después de la comida.",
-        "price": 2800
       }
     ],
     "lule-muu": [
@@ -3469,14 +3270,6 @@
           "https://lulemuu.com.ar/wp-content/uploads/2024/07/alfajor-arroz-ddlverde.png"
         ],
         "desc": "Esta es la versión más liviana y clásica de la línea. Dos galletas de arroz inflado, crujientes y sin cobertura, se unen con un corazón de cremoso dulce de leche. Con solo 72 calorías, es el snack perfecto para calmar un antojo de forma rápida y saludable. Es un alfajor simple, sin T.A.C.C. y delicioso, ideal para cuidar la línea sin sacrificar el sabor.",
-        "price": 1500
-      },
-      {
-        "name": "Alfajor de Arroz con Dulce de Leche y Cobertura Blanca Lule Muu (26g)",
-        "img": [
-          "https://lulemuu.com.ar/wp-content/uploads/2024/07/alfajor-arroz-DDL-1.png"
-        ],
-        "desc": "Este alfajor combina la crocancia de las galletas de arroz y la cremosidad del dulce de leche con una delicada cobertura de repostería blanca. Es una golosina sin gluten que equilibra a la perfección las texturas y ofrece un sabor dulce y suave. Ideal para acompañar una infusión o para una merienda especial, apta para celíacos.",
         "price": 1500
       },
       {
@@ -3502,68 +3295,9 @@
         ],
         "desc": "Disfruta de la combinación irresistible del chocolate y el maní en este alfajor de arroz sin gluten. Dos galletas de arroz inflado y crocante encierran un delicioso relleno sabor Marroc, evocando el clásico bocadito de pasta de maní. Su cobertura de chocolate completa una experiencia llena de sabor, ideal para darte un gusto energético y apto para celíacos.",
         "price": 1500
-      },
-      {
-        "name": "Alfajor de Arroz con Yogurt y Vainilla Lule Muu (26g)",
-        "img": [
-          "https://lulemuu.com.ar/wp-content/uploads/2024/07/alfajor-arroz-frutilla-1.png"
-        ],
-        "desc": "Este alfajor ofrece una alternativa fresca y liviana, ideal para una colación saludable. Consiste en dos galletas de arroz inflado, crujientes y ligeras, que envuelven un suave relleno sabor yogurt y vainilla. Es una golosina sin T.A.C.C. con un sabor delicado y una textura que sorprende, perfecta para quienes buscan un snack dulce, diferente y bajo en calorías.",
-        "price": 1500
       }
     ],
-    "smams-pan": [
-      {
-        "name": "Pan de Molde Sin Gluten Smams (200g)",
-        "img": [
-          "https://acdn-us.mitiendanube.com/stores/001/326/060/products/pan_molde_smams_200g-437a2802fd42fdd39c17054142726003-1024-1024.jpg"
-        ],
-        "desc": "Este pan de molde, especialmente formulado para ser libre de gluten, ofrece la suavidad y versatilidad del pan tradicional, siendo además una excelente fuente de fibra. Su textura tierna es perfecta para preparar sándwiches suaves que no se desarman o tostadas doradas para el desayuno, convirtiéndose en la opción ideal para el día a día de quienes siguen una dieta celíaca. Su receta incluye ingredientes como leche y huevo para lograr su consistencia, por lo que se debe tener en cuenta para otras alergias.",
-        "price": 4800
-      }
-    ],
-    "lule-muu-barritas": [
-      {
-        "name": "Barrita de Arroz Sabor Chocolate Blanco Lule Muu (12g)",
-        "img": [
-          "https://lulemuu.com.ar/wp-content/uploads/2024/07/barritasBlanco.png"
-        ],
-        "desc": "Esta barrita de arroz combina una textura crocante con una cobertura suave y cremosa de chocolate blanco. La base de arroz inflado integral, junto con las semillas de chía, sésamo y girasol, la convierten en un snack nutritivo y ligero. Con 57 calorías y libre de gluten, es la opción ideal para quienes prefieren los sabores más dulces y delicados.",
-        "price": 1200
-      },
-      {
-        "name": "Barrita de Arroz Sabor Chocolate Lule Muu (12g)",
-        "img": [
-          "https://lulemuu.com.ar/wp-content/uploads/2024/07/barritasChoco.png"
-        ],
-        "desc": "Para los amantes del cacao, esta barrita de arroz sin T.A.C.C. ofrece el equilibrio perfecto entre lo crujiente y lo dulce. La base de arroz inflado integral y semillas se cubre con una intensa capa de chocolate, creando un snack de tan solo 56 calorías. Es ideal para recargar energías de forma rápida y deliciosa, satisfaciendo tus ganas de chocolate de una manera más saludable.",
-        "price": 1200
-      },
-      {
-        "name": "Barrita de Arroz Sabor Dulce de Leche Lule Muu (12g)",
-        "img": [
-          "https://lulemuu.com.ar/wp-content/uploads/2024/07/barritasDDL.png"
-        ],
-        "desc": "Disfruta del sabor tradicional argentino en esta crujiente barrita de arroz. La combinación del arroz inflado integral con un mix de semillas se realza con una suave y deliciosa cobertura sabor dulce de leche. Es un snack libre de gluten de 52 calorías, perfecto para acompañar tus mates o como una colación dulce y ligera para llevar a todas partes.",
-        "price": 1200
-      },
-      {
-        "name": "Barrita de Arroz Sabor Limón Lule Muu (12g)",
-        "img": [
-          "https://lulemuu.com.ar/wp-content/uploads/2024/07/barritasLimon-1.png"
-        ],
-        "desc": "Esta barrita de arroz es un snack ligero y refrescante, ideal para una pausa saludable. Combina el arroz inflado integral con una mezcla de semillas de chía, sésamo y girasol, todo unido por una deliciosa cobertura sabor limón. Con solo 51 calorías y libre de gluten, es la opción perfecta para un antojo cítrico y crocante en cualquier momento del día.",
-        "price": 1200
-      },
-      {
-        "name": "Barrita de Arroz Sabor Yogurt Frutilla Lule Muu (12g)",
-        "img": [
-          "https://lulemuu.com.ar/wp-content/uploads/2024/07/barritasFrutillas.png"
-        ],
-        "desc": "Déjate seducir por el sabor fresco y frutal de esta barrita de arroz. Su base de arroz inflado integral y mix de semillas se complementa a la perfección con una suave cobertura de yogurt de frutilla, creando un snack ligero y delicioso. Es una golosina sin T.A.C.C. de 56 calorías, ideal para una pausa saludable que te transportará a los sabores del verano.",
-        "price": 1200
-      }
-    ],
+    "smams-pan": [],
     "integra": [
       {
         "name": "Barra Base Chocolate #Maní_Arándanos (41g)",
@@ -3590,35 +3324,11 @@
         "price": 2000
       },
       {
-        "name": "Barra de Avena #Banana (40g)",
-        "img": [
-          "https://dcdn-us.mitiendanube.com/stores/960/315/products/inte04_1-cf6776e035426616f9169681150463711-186f48f1d674a6a7d016968122708408-240-0.jpg"
-        ],
-        "desc": "Esta barra de avena captura el sabor casero de la banana deshidratada en un snack saludable y práctico. Su base de avena y miel le da una textura suave y reconfortante, convirtiéndola en la opción perfecta para un desayuno rápido o una colación energética. Es una fuente de fibra ideal para llevar a todas partes y disfrutar de un gusto natural y nutritivo.",
-        "price": 2000
-      },
-      {
-        "name": "Barra de Avena #Cajú_Arándanos (41g)",
-        "img": [
-          "https://dcdn-us.mitiendanube.com/stores/960/315/products/inte13_1-ae6daf7e67968719ed16968115019735-240-0.jpg"
-        ],
-        "desc": "Esta barra de avena ofrece una combinación de sabores exótica y sofisticada, uniendo la suavidad y cremosidad de las castañas de cajú con el toque ácido y antioxidante de los arándanos. Es una colación muy equilibrada, que aporta 7 gramos de fibra y 7 gramos de proteína, ideal para mantenerte con energía y saciado. Su base de avena y su origen vegetal la convierten en un snack saludable, sin conservantes y perfecto para una pausa nutritiva.",
-        "price": 2000
-      },
-      {
         "name": "Barra de Avena #Chocolate_Avena (40g)",
         "img": [
           "https://dcdn-us.mitiendanube.com/stores/960/315/products/inte06_1-530239f9a21806623816968115033225-240-0.jpg"
         ],
         "desc": "Satisface tus antojos de chocolate de la manera más saludable con esta doblemente deliciosa barra de avena. Combina el sabor intenso del cacao puro con trocitos de chocolate semiamargo, creando una experiencia chocolatosa y nutritiva. Su base de avena y arroz yamaní inflado te aporta la fibra y energía que necesitas, convirtiéndola en el snack perfecto para recargar fuerzas.",
-        "price": 2000
-      },
-      {
-        "name": "Barra de Avena #Girasol_Arándanos (41g)",
-        "img": [
-          "https://acdn-us.mitiendanube.com/stores/001/040/363/products/biscuits-smams-171-1859d6c4e975ff7bff16642041632190-640-0.png"
-        ],
-        "desc": "Esta barra de avena ofrece un equilibrio perfecto de texturas y sabores, combinando la suavidad de la avena arrollada con el toque crujiente de las semillas de girasol y la dulzura ácida de los arándanos. Es una colación muy completa, ya que aporta 7 gramos de fibra y 7 gramos de proteína por unidad, lo que te ayudará a mantenerte saciado y lleno de energía. Es el snack ideal para una pausa nutritiva en cualquier momento del día.",
         "price": 2000
       },
       {
@@ -3636,14 +3346,6 @@
         ],
         "desc": "Esta barra de cereal está especialmente formulada para la recuperación y el rendimiento, ofreciendo 15 gramos de proteína por porción. Combina la cremosidad de la pasta de maní con el toque ácido y antioxidante de los arándanos, creando un snack funcional y delicioso. Es la opción perfecta como post-entrenamiento o como una colación sustanciosa para deportistas y personas activas que buscan un aporte extra de proteínas para sus músculos.",
         "price": 2500
-      },
-      {
-        "name": "Barra Sin TACC #Semillas_Arándanos (38g)",
-        "img": [
-          "https://i0.wp.com/lepotmarket.com/wp-content/uploads/2021/09/LP-Integra-Barra-x10-Sin-Tacc-Arandano.png?fit=640%2C639&ssl=1"
-        ],
-        "desc": "Diseñada para ser apta para celíacos, esta barra libre de gluten es una fuente de energía natural y deliciosa. Combina una mezcla de semillas nutritivas con la dulzura y acidez de los arándanos, resultando en un snack crujiente y lleno de sabor. Con 7 gramos de fibra y 7 gramos de proteína, es una opción muy completa y equilibrada para una colación saludable, sin conservantes y apta para todos.",
-        "price": 2000
       }
     ],
     "crudda": [
@@ -3664,14 +3366,6 @@
         "price": 2600
       },
       {
-        "name": "Crudda Bar Banana Toffee (45g)",
-        "img": [
-          "https://acdn-us.mitiendanube.com/stores/001/434/490/products/crudda-bar-proteica-sabor-banana-y-toffee-x-40g-crudda-d108c9b0b9859648b317456078201064-1024-1024.jpg"
-        ],
-        "desc": "Esta barrita a base de plantas combina la dulzura natural de la banana con el sabor acaramelado del toffee. Su fórmula, que incluye 9 gramos de proteína de arveja y 7 gramos de fibra, se complementa con pasta de maní y cacao, creando un snack complejo y delicioso. Es la opción perfecta para una colación energética con un toque de postre.",
-        "price": 3000
-      },
-      {
         "name": "Crudda Bar Brownie (45g)",
         "img": [
           "https://acdn-us.mitiendanube.com/stores/001/058/870/products/crda02_1-501dd6f754c22aa4ba17246811116405-480-0.jpg"
@@ -3685,14 +3379,6 @@
           "https://acdn-us.mitiendanube.com/stores/001/434/490/products/crudda-bar-proteica-sabor-coco-y-chocolate-x-40g-crudda-29adcf3477ffa2f92917456077266202-640-0.jpg"
         ],
         "desc": "Transporta tu paladar al trópico con esta barrita que fusiona el sabor exótico del coco con la intensidad del chocolate. Elaborada a base de plantas, esta barra ofrece 9 gramos de proteína de arveja y 7 gramos de fibra. Es un snack delicioso y refrescante, perfecto para quienes disfrutan de la clásica combinación del coco y el cacao en una opción nutritiva y funcional.",
-        "price": 2600
-      },
-      {
-        "name": "Crudda Bar Peanut Caramel (45g)",
-        "img": [
-          "https://acdn-us.mitiendanube.com/stores/001/434/490/products/mockup-peanut-caramel1-36b3eb752dbe3671f117002587945021-1024-1024.png"
-        ],
-        "desc": "Esta barrita ofrece el irresistible sabor del caramelo salado y el maní en un formato saludable y funcional. Con 9 gramos de proteína de arveja y 7 gramos de fibra, es el snack perfecto para calmar el hambre y darte un impulso de energía. Su perfil de sabor, que equilibra lo dulce y lo salado, la convierte en una opción deliciosa y sustanciosa para cualquier momento del día.",
         "price": 2600
       }
     ],
@@ -3714,27 +3400,11 @@
         "price": 1600
       },
       {
-        "name": "Laddubar Choco Naranja (30g)",
-        "img": [
-          "https://acdn-us.mitiendanube.com/stores/001/976/439/products/caja-armada-frente-34282170a8c5d504f317133643443872-1024-1024.jpg"
-        ],
-        "desc": "Disfruta de la clásica y deliciosa combinación de chocolate y naranja en esta barra raw y vegana. La base de dátiles se fusiona con el intenso sabor del cacao y el toque cítrico de la naranja, creando una experiencia gustativa refrescante y energizante. Es un snack sin gluten, sin azúcar agregada y con certificación Kosher, perfecto para una pausa saludable y llena de sabor.",
-        "price": 1600
-      },
-      {
         "name": "Laddubar Coco (30g)",
         "img": [
           "https://acdn-us.mitiendanube.com/stores/001/976/439/products/laddubar-frutos-rojos-b11d7f7e71990bb17917246987694602-1024-1024.webp"
         ],
         "desc": "Disfruta del exótico sabor del coco en esta barra raw y vegana. Su receta se basa en la combinación de dátiles, coco y castañas de cajú, logrando una textura suave y un sabor tropical muy agradable. Es una opción sin gluten y sin azúcar agregada, ideal para una colación saludable que te aporta energía y te transporta a un paraíso de sabor.",
-        "price": 1600
-      },
-      {
-        "name": "Laddubar Coco & Choco (30g)",
-        "img": [
-          "https://acdn-us.mitiendanube.com/stores/001/976/439/products/5-800cc5fe19b3715f6a17246992523584-1024-1024.webp"
-        ],
-        "desc": "Esta barra raw y vegana es ideal para los que aman la combinación del coco y el chocolate. La dulzura de los dátiles se mezcla con coco rallado y nibs de cacao, que aportan un toque crujiente y un sabor a chocolate más intenso. Es una golosina sin gluten y sin azúcar agregada que te transportará a sabores tropicales de una forma muy saludable.",
         "price": 1600
       },
       {
@@ -3759,14 +3429,6 @@
           "https://acdn-us.mitiendanube.com/stores/001/976/439/products/laddubar-gold-avellanas-ae14592e51ea07f95417419587806521-1024-1024.png"
         ],
         "desc": "Disfruta de un sabor sofisticado con esta barra raw y vegana de avellanas. La base de dátiles se enriquece con el sabor tostado de las avellanas y la intensidad del cacao, logrando una combinación irresistible. Es un snack sin gluten y sin azúcar agregada, ideal para satisfacer antojos de chocolate y frutos secos de una manera saludable y gourmet.",
-        "price": 1600
-      },
-      {
-        "name": "Laddubar Menta Granizada (30g)",
-        "img": [
-          "https://acdn-us.mitiendanube.com/stores/001/976/439/products/caja-abierta-frente-1-ffe399b410aeb3311d17177045539886-1024-1024.jpg"
-        ],
-        "desc": "Refresca tu paladar con esta barra raw y vegana de menta granizada. La combinación de dátiles, menta y cacao crea un sabor que evoca al clásico postre, pero en una versión completamente natural y saludable. Con certificación Kosher y libre de gluten, es la opción perfecta para después de una comida o para un snack revitalizante y sin azúcar agregada.",
         "price": 1600
       }
     ],
@@ -3858,14 +3520,6 @@
         "price": 1500
       },
       {
-        "name": "Cubanito con Limón Arbanit (25g)",
-        "img": [
-          "https://arbanit.com/wp-content/uploads/2025/04/ARBANIT-LIMON.png"
-        ],
-        "desc": "Atrévete con un sabor fresco y vibrante. Este cubanito combina la crocancia del barquillo con un relleno de crema de limón suave y refrescante. El equilibrio entre la acidez del cítrico y el dulzor de la crema lo convierte en una opción original y deliciosa, perfecta para una tarde de verano o para quienes buscan un postre más ligero.",
-        "price": 1500
-      },
-      {
         "name": "Cubanito con Maní Arbanit (25g)",
         "img": [
           "https://arbanit.com/wp-content/uploads/2025/04/ARBANIT-MANI.png"
@@ -3911,14 +3565,6 @@
         "price": 3500
       },
       {
-        "name": "Pita Chips de Masa Madre con Jalapeño Almadre (170g)",
-        "img": [
-          "https://almadrealimentos.com/assets/img/products/Chips-jalapeno.webp"
-        ],
-        "desc": "Para los amantes del picante, estos pita chips horneados con jalapeño son la opción ideal. El toque justo de picor del jalapeño se equilibra con el sabor de la masa madre, creando un snack adictivo y lleno de carácter. Son perfectos para acompañar con dips de queso crema, para añadir un toque crujiente a tus ensaladas o para disfrutar de un picoteo audaz y saludable, sin aditivos ni conservantes.",
-        "price": 3500
-      },
-      {
         "name": "Pita Chips de Masa Madre Cúrcuma - 115g",
         "img": [
           "https://jumboargentina.vtexassets.com/arquivos/ids/877066/Pita-Chips-C-rcuma-Almadre-115gr-1-1040295.jpg?v=638887305765100000"
@@ -3953,35 +3599,11 @@
         "price": 2800
       },
       {
-        "name": "Tostadas de Arroz Dulces sabor Vainilla Molinos del Bosque (150g)",
-        "img": [
-          "https://d3340tyzmtlo4u.cloudfront.net/users/864/images/detailed/17/Molinos_del_Bosque_Galletas_de_Arroz_Dulces,_150_g_ednf-ei.jpg"
-        ],
-        "desc": "Date un gusto dulce y ligero con estas tostadas de arroz dietéticas con sabor a vainilla. Son la opción perfecta para calmar un antojo sin culpas, con un delicado toque avainillado que las hace deliciosas por sí solas o para acompañar con frutas o yogur. Son un producto vegetariano, libre de gluten y muy livianas.",
-        "price": 2800
-      },
-      {
         "name": "Tostadas de Arroz Integral Molinos del Bosque (150g)",
         "img": [
           "https://i0.wp.com/lepotmarket.com/wp-content/uploads/2023/09/LP-Molinos-del-Bosque-Integral.png?fit=500%2C500&ssl=1"
         ],
         "desc": "Elige la versión más nutritiva con estas tostadas de arroz integral. Al estar elaboradas con arroz integral, aportan un extra de fibra, vitaminas y minerales, contribuyendo a una mejor digestión y mayor saciedad. Tienen un sabor ligeramente más intenso y una textura igual de crujiente, siendo la base perfecta para un snack saludable y sustancioso.",
-        "price": 2800
-      },
-      {
-        "name": "Tostadas de Arroz Light sabor Vainilla Molinos del Bosque (150g)",
-        "img": [
-          "https://i.ibb.co/dsCc3whH/Molinos-Light-Vainilla-Optimized.png"
-        ],
-        "desc": "Estas tostadas de arroz light son la opción más liviana para un snack dulce. Con un suave sabor a vainilla y sin azúcar agregada, son perfectas para quienes cuentan calorías pero no quieren renunciar al placer. Su textura crujiente y su delicado sabor las convierten en la base ideal para un postre ligero o una merienda saludable.",
-        "price": 2800
-      },
-      {
-        "name": "Tostadas de Arroz Sin Azúcar Agregada sabor Vainilla Molinos del Bosque (150g)",
-        "img": [
-          "https://i.ibb.co/4wSPhdXT/CARILO-SIN-AZUCAR.png"
-        ],
-        "desc": "Disfruta del placer de un snack dulce sin preocuparte por el azúcar. Estas tostadas de arroz están suavemente endulzadas y tienen un delicioso sabor a vainilla, pero sin azúcar agregada, lo que las hace aptas para diabéticos o dietas de control de azúcar. Son la opción ideal para una merienda saludable, ligera y llena de sabor.",
         "price": 2800
       },
       {
@@ -4236,14 +3858,6 @@
           "https://acdn-us.mitiendanube.com/stores/004/900/094/products/papas-thai-01-6ccc2e0e9626c3ed8417611776398911-1024-1024.webp"
         ],
         "stock": true
-      },
-      {
-        "name": "Chips de Zanahorias y Sal Marina - 80g",
-        "img": [
-          "https://acdn-us.mitiendanube.com/stores/001/058/870/products/nues05_1-8abaaca9cece9fe14d16964488709236-1024-1024.jpg"
-        ],
-        "desc": "Sorpréndete con la dulzura natural de la zanahoria, transformada en un chip ligero y adictivamente crujiente. Cada bocado captura la esencia de la zanahoria fresca con un delicado toque de sal marina, ofreciendo una alternativa vibrante y deliciosa a los snacks convencionales. Perfectos para dipear en salsas de yogurt o para disfrutar como una colación saludable que encantará a toda la familia.",
-        "price": 2000
       }
     ],
     "prepizza": [
@@ -4386,14 +4000,6 @@
     ],
     "entrenuts": [
       {
-        "name": "Pasta de Maní Ahumada Entrenuts - 370g",
-        "img": [
-          "https://http2.mlstatic.com/D_NQ_NP_843682-MLA99878865841_112025-O.webp"
-        ],
-        "desc": "Sorprende a tu paladar con un sabor innovador y versátil. La Pasta de Maní Ahumada es el ingrediente secreto para tus platos salados, ideal para crear salsas, aderezos o para untar en sándwiches gourmet. Su distintivo toque ahumado transforma el sabor tradicional del maní en una experiencia gastronómica única. Perfecta para quienes aman experimentar en la cocina.",
-        "price": 4700
-      },
-      {
         "name": "Pasta de Maní Cacao Entrenuts - 370g",
         "img": [
           "https://http2.mlstatic.com/D_NQ_NP_898314-MLA78829968177_082024-O.webp"
@@ -4415,14 +4021,6 @@
           "https://masonlineprod.vtexassets.com/arquivos/ids/324244/Pasta-De-Man-Entrenuts-Crocante-370-G-1-57336.jpg?v=638520213789930000"
         ],
         "desc": "Siente el poder del maní con una textura que te encantará. La Pasta de Maní Crocante es la opción ideal para quienes buscan un bocado extra en sus tostadas, sándwiches o recetas de repostería. A diferencia de las cremosas, esta versión está cargada con trocitos de maní tostado que explotan en tu boca. Pura energía y sabor en su estado más auténtico.",
-        "price": 4700
-      },
-      {
-        "name": "Pasta de Maní Mix Semillas Entrenuts - 370g",
-        "img": [
-          "https://http2.mlstatic.com/D_NQ_NP_722348-MLA82763140303_022025-O.webp"
-        ],
-        "desc": "Potencia tu nutrición con un untable cargado de superalimentos. La Pasta de Maní con Mix de Semillas es perfecta para enriquecer tus desayunos, bowls de avena o tostadas, aportando fibra y textura. Su innovadora mezcla de maní cremoso con semillas seleccionadas la convierte en una fuente de energía superior. El bocado ideal para un día activo.",
         "price": 4700
       },
       {
@@ -4483,14 +4081,6 @@
           "https://distrinat.com/content/images/articulos/OTAAL00004_g.jpg"
         ],
         "desc": "Disfruta del sabor más popular del desayuno en su versión más ligera. Esta mermelada de frutilla te permite acompañar tus tostadas, yogures o postres con todo el gusto de la fruta y menos calorías. Su fórmula sin azúcar agregada, endulzada con sucralosa y libre de gluten, la convierte en el untable ideal para quienes buscan cuidarse sin renunciar a sus sabores favoritos.",
-        "price": 5800
-      },
-      {
-        "name": "Mermelada de Naranja Light Orieta Sin Azúcar Agregada - 340g",
-        "img": [
-          "https://distrinat.com/content/images/articulos/OTAAL00005_g.jpg"
-        ],
-        "desc": "Despierta tus sentidos con el sabor cítrico y el punto justo de amargor de la naranja. Esta mermelada light es la compañera perfecta para tus tostadas integrales o para glasear carnes blancas. Al no tener azúcar agregada y ser libre de gluten, es la opción ideal para quienes buscan un sabor intenso y refrescante con menos calorías.",
         "price": 5800
       }
     ],
@@ -4857,20 +4447,6 @@
     ],
     "moms": [
       {
-        "name": "Cookie + Proteína Sabor Chocolate y Nuez - 60g",
-        "img": [
-          "https://moms.com.ar/wp-content/uploads/2025/05/Galletas-de-Avena-Proteicas-sabor-Chocolate-y-Nuez-moms-1080px.jpg"
-        ],
-        "desc": "Potencia tu rendimiento con el snack funcional perfecto. Esta cookie artesanal está diseñada para la recuperación, cargada con 12 gramos de proteína a base de avena y soja. Su delicioso sabor a chocolate y nuez la convierte en el bocado ideal post-entrenamiento o para un día exigente. Energía y nutrición en una sola galleta."
-      },
-      {
-        "name": "Cookie + Proteína Sabor Lemón Pie - 60g",
-        "img": [
-          "https://moms.com.ar/wp-content/uploads/2025/05/Galletas-de-Avena-Proteicas-sabor-Lemon-Pie-moms-1080px.jpg"
-        ],
-        "desc": "Dale un gusto refrescante a tus músculos. Esta cookie proteica artesanal te ofrece 12 gramos de proteína con el sabor inconfundible del lemon pie. Hecha a base de avena, soja y maní, es el snack ideal para recuperarte después de entrenar o para una colación saciante y nutritiva. El sabor de un postre, con la nutrición que necesitas."
-      },
-      {
         "name": "Avena Sabor Almendra - 60g",
         "img": [
           "https://moms.com.ar/wp-content/uploads/2024/07/Galletas-de-Avena-sabor-ALMENDRA-paquete-moms-1080px.jpg"
@@ -4911,51 +4487,11 @@
         "price": 1600
       },
       {
-        "name": "Avena Sabor Dulce de Leche - 60g",
-        "img": [
-          "https://moms.com.ar/wp-content/uploads/2024/05/Galletas-de-Avena-sabor-Dulce-de-Leche-Paquete-moms-1080px.jpg"
-        ],
-        "desc": "Date el gusto más argentino con esta galleta artesanal de avena. El sabor a Dulce de Leche le da el toque de postre perfecto a una base nutritiva. Es ideal para acompañar el mate, el café o como un capricho dulce a media tarde, ofreciéndote fibra y proteínas sin conservantes. El equilibrio perfecto entre lo saludable y lo delicioso.",
-        "price": 1600
-      },
-      {
-        "name": "Avena Sabor Granola - 60g",
-        "img": [
-          "https://moms.com.ar/wp-content/uploads/2024/03/Galletas-de-Avena-sabor-Granola-Paquete-moms-1080px.jpg"
-        ],
-        "desc": "Disfruta de toda la energía de un bowl de granola en una sola galleta. Esta galleta de avena artesanal sabor Granola es perfecta para un desayuno al paso o para recargar fuerzas antes de entrenar. Su mezcla de cereales y semillas, 100% plant-based, te ofrece una fuente de fibra y proteínas en un formato práctico y delicioso. El desayuno hecho galleta.",
-        "price": 1600
-      },
-      {
-        "name": "Avena Sabor Limón y Chocolate Blanco - 60g",
-        "img": [
-          "https://moms.com.ar/wp-content/uploads/2024/05/Galletas-de-Avena-Limon-con-Chocolate-Blanco_paquete-moms-1080px.jpg"
-        ],
-        "desc": "Experimenta un equilibrio de sabor único y delicioso. Esta galleta de avena artesanal combina la acidez refrescante del limón con la dulzura cremosa del chocolate blanco. Es la opción ideal para darte un gusto diferente y sofisticado, mientras te beneficias de la avena como fuente de fibra y proteínas.",
-        "price": 1600
-      },
-      {
-        "name": "Avena Sabor Maní con Chocolate - 60g",
-        "img": [
-          "https://moms.com.ar/wp-content/uploads/2024/03/Galletas-de-Avena-sabor-mani-con-chocolate-Paquete-moms-1080px.jpg"
-        ],
-        "desc": "La combinación perfecta de dulce y salado en una galleta nutritiva. Esta galleta de avena artesanal une la intensidad del maní con la dulzura del chocolate. Es el snack ideal para recargar energías a media tarde, ofreciéndote proteínas y fibra en un formato delicioso, plant-based y sin conservantes.",
-        "price": 1600
-      },
-      {
         "name": "Avena Sabor Mix de Frutos Secos - 60g",
         "img": [
           "https://moms.com.ar/wp-content/uploads/2024/03/Galletas-de-Avena-Mix-de-Frutos-Secos-Paquete-1U-moms-1080px.jpg"
         ],
         "desc": "Recarga tu día con la máxima energía. Esta galleta de avena artesanal está cargada con un delicioso mix de frutos secos, ofreciendo una textura crujiente y un gran valor nutricional. Es la colación perfecta para antes de entrenar o para un día agitado, dándote proteínas y fibra de forma 100% plant-based",
-        "price": 1600
-      },
-      {
-        "name": "Avena Sabor Pasas de Uva - 60g",
-        "img": [
-          "https://moms.com.ar/wp-content/uploads/2024/05/Galleta-de-Avena-con-Pasas-de-Uva-paquete-moms-1080px.jpg"
-        ],
-        "desc": "Disfruta del sabor más tradicional y reconfortante. Esta galleta artesanal de avena con pasas de uva es la opción perfecta para un desayuno rápido que te llene de energía. Su receta plant-based te ofrece una fuente de fibra y proteínas en un bocado clásico, ideal para empezar el día de forma nutritiva.",
         "price": 1600
       }
     ],
@@ -5571,46 +5107,7 @@
         "stock": true
       }
     ],
-    "premezclas-dicomere": [
-      {
-        "name": "Premezcla Proteica para Pan Integral (Sin TACC) - 450g",
-        "desc": "El pan casero, más nutritivo que nunca. Diseñada específicamente para panificados, esta premezcla combina el sabor rústico de lo integral con una textura inigualable. El ingrediente estrella, Psyllium Husk, garantiza elasticidad y humedad. Rica en fibras y con un potente aporte de 25g de proteína.",
-        "price": 4500,
-        "img": [
-          "https://dcdn-us.mitiendanube.com/stores/005/230/238/products/premezcla-para-pan-integral-proteica-450g-448c5f7e9a1b692b1c17655518263331-1024-1024.webp"
-        ],
-        "stock": true
-      },
-      {
-        "name": "Premezcla Proteica Universal Integral (Sin TACC) - 450g",
-        "desc": "Cocina sin límites y con un plus de nutrición. Esta premezcla \"Universal\" es tu aliada perfecta para todo tipo de recetas integrales, tanto dulces como saladas. Gracias a su fórmula enriquecida con Psyllium Husk, lograrás masas con una esponjosidad, elasticidad y humedad increíbles. Aporta 25g de proteína por cada 100g.",
-        "price": 4500,
-        "img": [
-          "https://dcdn-us.mitiendanube.com/stores/005/230/238/products/premezcla-para-pan-integral-proteica-450g-1-a987f6021934f42e7f17655518964770-1024-1024.webp"
-        ],
-        "stock": true
-      }
-    ],
-    "cafe-cinco-hispanos": [
-      {
-        "name": "Café Tostado Molido Intenso-250g",
-        "desc": "Despierta tus sentidos con la fuerza de un verdadero clásico argentino. Esta variedad 'Intenso' ofrece un cuerpo robusto y un aroma profundo, ideal para quienes buscan una experiencia de sabor con carácter y presencia en cada taza. Elaborado con granos seleccionados y tostado en su punto justo desde 1962.",
-        "price": 13500,
-        "img": [
-          "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSoE9ZKwYNknwjvxpH_mvyP9xvHgkXTF5WdFg&s"
-        ],
-        "stock": true
-      },
-      {
-        "name": "Café Tostado Molido Suave-250g",
-        "desc": "Disfruta del equilibrio perfecto en tu taza diaria. La variedad 'Suave' ha sido cuidadosamente elaborada para ofrecer un sabor amable y delicado, sin notas amargas agresivas. Es la elección ideal para quienes prefieren un café aromático y ligero que se puede beber en cualquier momento del día sin saturar el paladar.",
-        "price": 13500,
-        "img": [
-          "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQtC9FkEarpurja7yxK0_SFuPwAorzCACGe5g&s"
-        ],
-        "stock": true
-      }
-    ],
+    "premezclas-dicomere": [],
     "copani": [
       {
         "name": "Barra de Chocolate 100% Cacao - 63g",
@@ -5749,15 +5246,6 @@
         "desc": "Una opción nutritiva y saludable elaborada especialmente para quienes buscan cuidar su alimentación sin renunciar a una textura crujiente, combinando una base rústica de avena con semillas y trozos crujientes que aportan fibra y energía sostenida, convirtiéndose en el complemento perfecto para tus desayunos y meriendas de todos los días al mezclarla con yogures o leches vegetales de forma totalmente libre de azúcares añadidos.",
         "img": [
           "https://f.fcdn.app/imgs/7c03e8/www.lamolienda.uy/moliuy/8540/original/catalogo/000000000046274_000000000046274_1/2000-2000/granola-sin-azucar-100g-granola-sin-azucar-granel.jpg"
-        ],
-        "stock": true,
-        "price": 1600
-      },
-      {
-        "name": "Maíz de Barbacoa 100grs",
-        "desc": "Un snack extracrujiente y lleno de carácter que captura el intenso y auténtico sabor ahumado de la parrilla tradicional en cada bocado, convirtiéndose en la opción salada ideal para darle un toque diferente a tus mesas de picadas, acompañar bebidas frías o disfrutar en cualquier momento del día cuando busques un aperitivo potente y verdaderamente adictivo.",
-        "img": [
-          "https://elbanquito.com.ar/wp-content/uploads/2020/06/Maiz-Frito-Barbacoa-x-1-Kg.jpg"
         ],
         "stock": true,
         "price": 1600
@@ -5936,15 +5424,6 @@
         ],
         "stock": true,
         "price": 2200
-      },
-      {
-        "name": "Harina de Algarroba 250grs",
-        "desc": "Sustituto natural del cacao con toque dulce, ideal para budines y postres saludables con fibra natural.",
-        "img": [
-          "https://harinaslafuensanta.com/wp-content/uploads/2020/11/HARINA-DE-ALGARROBA.jpg"
-        ],
-        "stock": true,
-        "price": 3500
       },
       {
         "name": "Harina de Arroz 500grs",
