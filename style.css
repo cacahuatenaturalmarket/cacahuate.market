@@ -45,7 +45,7 @@ header {
     text-align: center;
     box-shadow: 0 6px 12px rgba(0,0,0,0.5);
     overflow: hidden;
-    min-height: 85vh; /* Ocupa el 85% de la altura de la pantalla */
+    min-height: 60vh; /* Altura equilibrada para mostrar el buscador más rápido */
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -53,11 +53,11 @@ header {
 }
 
 /* --- CARRUSEL HERO --- */
-/* 📍 BLINDAJE DEL CARRUSEL - Fuerza el ancho exacto real de la ventana */
+/* 📍 BLINDAJE DEL CARRUSEL - Fuerza el ancho exacto del contenedor sin desbordar */
 .header-background {
     position: absolute;
     top: 0; left: 0;
-    width: 100vw; 
+    width: 100%;
     height: 100%;
     z-index: 1;
     background-color: var(--fondo-oscuro);
@@ -173,7 +173,7 @@ header {
 
 /* 📍 COMPORTAMIENTO CON RETRASO PREMIUM (OPCIÓN 1 IMPLEMENTADA) */
 .dropdown-content {
-    display: block !important; 
+    display: block;
     opacity: 0;
     visibility: hidden;
     transition: opacity 0.25s ease, visibility 0.25s ease;
@@ -362,6 +362,8 @@ header {
     grid-template-columns: repeat(4, 1fr);
     gap: 50px;
     transition: opacity 0.3s ease;
+    content-visibility: auto;
+    contain-intrinsic-size: 1px 500px;
 }
 
 .no-results-message {
@@ -395,7 +397,7 @@ header {
     width: 100%;
     aspect-ratio: 1 / 1; 
     background-color: var(--blanco-puro);
-    padding: 0; 
+    padding: 12px; 
     box-sizing: border-box;
     display: flex;
     justify-content: center;
@@ -610,6 +612,11 @@ header {
     -webkit-line-clamp: none !important;
     line-clamp: none !important;
     margin-bottom: 15px;
+    line-height: 1.6;
+}
+
+.modal-description strong {
+    color: var(--naranja-cacahuate);
 }
 
 .modal-price {
@@ -947,6 +954,10 @@ footer {
 }
 
 @media (max-width: 768px) {
+    header {
+        min-height: 45vh;
+    }
+
     /* 📍 CANDADO DE DESBORDE DE GRILLA Y PRODUCTOS BAJOS */
     main {
         width: 100%;

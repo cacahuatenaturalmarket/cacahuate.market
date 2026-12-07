@@ -1,9 +1,19 @@
-# Scripts de administración
+# Dependencias de Node
+node_modules/
+
+# Panel y scripts de administración local
+admin.html
 actualizar_precios.js
 agregar_productos.js
 generar_lista_precios.js
+limpiar_catalogo.js
+limpieza_total.js
+reparar_json.js
+ver_categorias.js
 verificar_nombres.js
 
-# Archivos temporales
+# Archivos temporales y respaldos
 nuevos_productos.json
 precios_nuevos.csv
+productos.backup.json
+reporte_errores.csv

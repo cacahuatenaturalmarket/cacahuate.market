@@ -19,12 +19,12 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="http://marketcacahuate.com.ar/">
     <meta property="og:title" content="DIETÉTICA CACAHUATE NATURAL MARKET">
-    <meta property="og:description" content="Explora nuestro catálogo completo de productos naturales and saludables. Pide por WhatsApp y retira en Lanús o recibe en tu domicilio.">
+    <meta property="og:description" content="Explora nuestro catálogo completo de productos naturales y saludables. Pide por WhatsApp y retira en Lanús o recibe en tu domicilio.">
     <meta property="og:image" content="https://i.imgur.com/BCGbBgz.jpeg">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:url" content="http://marketcacahuate.com.ar/">
     <meta name="twitter:title" content="CACAHUATE NATURAL MARKET">
-    <meta name="twitter:description" content="Tu tienda natural en Lanús. Suplementos, alimentos orgánicos and más.">
+    <meta name="twitter:description" content="Tu tienda natural en Lanús. Suplementos, alimentos orgánicos y más.">
     <meta name="twitter:image" content="https://i.imgur.com/BCGbBgz.jpeg">
 
     <meta name="google-site-verification" content="k2yIgNPPMwE0v0NtmsjT_UuMBEoP5_I35zSSHykV0h0" />
@@ -271,26 +271,18 @@
         <img src="https://i.imgur.com/BCGbBgz.jpeg" 
              class="active"
              fetchpriority="high"
-             data-link="#main-nav-anchor" 
-             data-text="Bienvenido a Cacahuate"
              alt="Especias y Frutos Secos">
 
         <img src="https://i.ibb.co/d4pz33VT/fondo-carrusel-2.jpg" 
              loading="lazy"
-             data-link="#infusiones-section" 
-             data-text="Ver Yerba Mate y Hierbas"
              alt="Yerba Mate Campo">
       
         <img src="https://m.media-amazon.com/images/I/81sod4Fq+QL.jpg" 
              loading="lazy"
-             data-link="#despensa-section" 
-             data-text="Ver Cremas de Maní"
              alt="Crema de Maní">
         
         <img src="https://i.ibb.co/kCbQVZh/barras.webp" 
              loading="lazy"
-             data-link="#snacks-section" 
-             data-text="Ver Barras Proteicas"
              alt="Barras">
     </div>
 
@@ -473,7 +465,7 @@
                 localStorage.setItem('cacahuateCart', JSON.stringify(this.state.cart));
             },
             addProduct(product, quantity) {
-                const cartItem = this.getProductInCart(product.name);
+                const cartItem = this.getProductInCart(product.id || product.name, product.name);
                 if (cartItem) {
                     cartItem.quantity += quantity;
                 } else {
@@ -481,19 +473,19 @@
                 }
                 this.saveCart();
             },
-            updateQuantity(productName, newQuantity) {
-                const cartItem = this.getProductInCart(productName);
+            updateQuantity(productKey, newQuantity) {
+                const cartItem = this.getProductInCart(productKey, productKey);
                 if (cartItem) {
                     if (newQuantity > 0) {
                         cartItem.quantity = newQuantity;
                     } else {
-                        this.removeFromCart(productName);
+                        this.removeFromCart(productKey);
                     }
                 }
                 this.saveCart();
             },
-            removeFromCart(productName) {
-                this.state.cart = this.state.cart.filter(item => item.product.name !== productName);
+            removeFromCart(productKey) {
+                this.state.cart = this.state.cart.filter(item => (item.product.id || item.product.name) !== productKey && item.product.name !== productKey);
                 this.saveCart();
             },
             clearCart() {
@@ -501,8 +493,13 @@
                 this.saveCart();
                 document.querySelectorAll('.card .quantity-input').forEach(input => input.value = 0);
             },
-            getProductInCart(productName) {
-                return this.state.cart.find(item => item.product.name === productName);
+            getProductInCart(productKey, fallbackName) {
+                return this.state.cart.find(item => {
+                    if (item.product.id && productKey) {
+                        return item.product.id === productKey;
+                    }
+                    return item.product.name === (fallbackName || productKey);
+                });
             },
             getCartTotal() {
                 return this.state.cart.reduce((total, item) => {
@@ -541,7 +538,12 @@
 
             escapeHtmlAttr(str) {
                 if (!str) return '';
-                return str.replace(/"/g, '"').replace(/'/g, '');
+                return String(str)
+                    .replace(/&/g, '&amp;')
+                    .replace(/"/g, '&quot;')
+                    .replace(/'/g, '&#39;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;');
             },
 
             normalizeText(str) {
@@ -569,12 +571,12 @@
                 }, 3000);
             },
 
-          createCardHTML(item) {
+          createCardHTML(item, categoryId) {
                 let rawPrice = item.price;
                 let parsedPrice = 0;
                 let hasValidPrice = false;
 
-                if (rawPrice !== undefined && rawPrice !== null) {
+                if (rawPrice !== undefined && rawPrice !== null && rawPrice !== '') {
                     if (typeof rawPrice === 'string') {
                         let cleanPrice = rawPrice.replace(/\./g, '').replace(/,/g, '.').trim();
                         parsedPrice = parseFloat(cleanPrice);
@@ -582,15 +584,17 @@
                         parsedPrice = parseFloat(rawPrice);
                     }
 
-                    if (!isNaN(parsedPrice)) {
+                    if (!isNaN(parsedPrice) && parsedPrice > 0) {
                         hasValidPrice = true;
                     }
                 }
 
                 const priceText = hasValidPrice ? this.formatCurrency(parsedPrice) : 'Consultar precio';
+                const productId = item.id || `${categoryId}::${item.name}`;
                 
                 let images = Array.isArray(item.img) ? item.img : (item.img ? [item.img] : []);
                 const mainImage = images.length > 0 ? images[0] : '';
+                const safeId = this.escapeHtmlAttr(productId);
                 const safeName = this.escapeHtmlAttr(item.name);
                 const safeImages = this.escapeHtmlAttr(JSON.stringify(images));
 
@@ -599,16 +603,22 @@
                 const stockClass = hasStock ? '' : 'no-stock';
                 const stockBadge = hasStock ? '' : '<div class="out-of-stock-badge">SIN STOCK</div>';
 
-                const existingItem = Store.getProductInCart(item.name);
+                const existingItem = Store.getProductInCart(productId, item.name);
                 const initialQty = existingItem ? existingItem.quantity : 0;
                 
-                const quantitySelectorHtml = hasStock 
-                    ? `<div class="quantity-selector">
+                let quantitySelectorHtml = '';
+                if (!hasStock) {
+                    quantitySelectorHtml = '<div style="flex-grow:1; text-align:center; color:#e74c3c; font-weight:bold; font-size:0.9em; padding: 10px 0;">AGOTADO</div>';
+                } else if (!hasValidPrice) {
+                    const consultUrl = `https://wa.me/${API.getPhoneNumber()}?text=${encodeURIComponent(`Hola, quisiera consultar el precio de: ${item.name}`)}`;
+                    quantitySelectorHtml = `<a href="${consultUrl}" target="_blank" class="modal-whatsapp-btn" style="flex-grow:1; padding:8px 12px; font-size:0.9rem;"><i class="fab fa-whatsapp"></i> Consultar</a>`;
+                } else {
+                    quantitySelectorHtml = `<div class="quantity-selector">
                         <button class="quantity-btn decrease-qty">-</button>
                         <input type="number" class="quantity-input" value="${initialQty}" min="0" readonly>
                         <button class="quantity-btn increase-qty">+</button>
-                       </div>`
-                    : '<div style="flex-grow:1; text-align:center; color:#e74c3c; font-weight:bold; font-size:0.9em; padding: 10px 0;">AGOTADO</div>';
+                       </div>`;
+                }
 
                 let imageGalleryHtml = '';
                 if (images.length > 1) {
@@ -623,7 +633,7 @@
                     imageGalleryHtml = '<div class="image-wrapper"><img src="' + mainImage + '" alt="' + safeName + '" loading="lazy" decoding="async"></div>';
                 }
 
-                return '<div class="card fade-in ' + stockClass + '" data-name="' + safeName + '" data-price="' + parsedPrice + '" data-img=\'' + safeImages + '\'>' +
+                return '<div class="card fade-in ' + stockClass + '" data-id="' + safeId + '" data-name="' + safeName + '" data-price="' + (hasValidPrice ? parsedPrice : '') + '" data-img="' + safeImages + '">' +
                        stockBadge +
                        imageGalleryHtml +
                        '<div class="card-content">' +
@@ -632,7 +642,7 @@
                        '<div class="card-price" style="font-size: 1.4em; font-weight: bold; color: var(--azul-terroso-claro); margin-bottom: 15px;">' + priceText + '</div>' +
                        '<div class="card-actions" style="display:flex; align-items:center; justify-content:space-between; gap:10px;">' +
                        quantitySelectorHtml +
-                       '<button class="details-btn" style="flex-shrink:0; margin:0;"><i class="fas fa-eye"></i></button>' +
+                       '<button class="details-btn" style="flex-shrink:0; margin:0;" aria-label="Ver detalles"><i class="fas fa-eye"></i></button>' +
                        '</div></div></div>';
             },
 
@@ -658,7 +668,9 @@
                     // Render de productos
                     this.elements.cartItemsContainer.innerHTML = Store.state.cart.map(item => {
                         const mainImage = Array.isArray(item.product.img) ? item.product.img[0] : item.product.img;
-                        return `<div class="cart-item" data-name="${item.product.name}"><img src="${mainImage}" alt="${item.product.name}"><div class="cart-item-info"><h4>${item.product.name}</h4><span>${this.formatCurrency(item.product.price || 0)}</span></div><div class="quantity-selector"><button class="quantity-btn decrease-qty">-</button><input type="number" class="quantity-input" value="${item.quantity}" min="0" name="cart-quantity"><button class="quantity-btn increase-qty">+</button></div></div>`;
+                        const itemKey = this.escapeHtmlAttr(item.product.id || item.product.name);
+                        const safeTitle = this.escapeHtmlAttr(item.product.name);
+                        return `<div class="cart-item" data-id="${itemKey}" data-name="${safeTitle}"><img src="${mainImage}" alt="${safeTitle}"><div class="cart-item-info"><h4>${item.product.name}</h4><span>${this.formatCurrency(item.product.price || 0)}</span></div><div class="quantity-selector"><button class="quantity-btn decrease-qty">-</button><input type="number" class="quantity-input" value="${item.quantity}" min="0" name="cart-quantity"><button class="quantity-btn increase-qty">+</button></div></div>`;
                     }).join('');
                     
                     const total = Store.getCartTotal();
@@ -715,10 +727,11 @@
 
             syncMainGridQuantities() {
                 document.querySelectorAll('.card').forEach(card => {
+                    const id = card.dataset.id;
                     const name = card.dataset.name;
                     const input = card.querySelector('.quantity-input');
                     if (input) {
-                        const cartItem = Store.getProductInCart(name);
+                        const cartItem = Store.getProductInCart(id, name);
                         input.value = cartItem ? cartItem.quantity : 0;
                     }
                 });
@@ -729,6 +742,10 @@
                 this.elements.cartCounter.textContent = totalItems;
                 this.elements.cartCounter.style.display = totalItems > 0 ? 'flex' : 'none';
             },
+
+           hasProducts(id) {
+    return !!(API.data && API.data.products && Array.isArray(API.data.products[id]) && API.data.products[id].length > 0);
+},
 
            renderLayout() {
     if (!API.data.groups || !Array.isArray(API.data.groups)) {
@@ -753,7 +770,13 @@
 
         const groupCategories = categoryIds.map(id => 
             API.data.categories.find(c => c.id === id)
-        ).filter(item => item !== undefined);
+        ).filter(cat => {
+            if (!cat) return false;
+            if (cat.subcategories && cat.subcategories.length > 0) {
+                return cat.subcategories.some(sub => this.hasProducts(sub.id));
+            }
+            return this.hasProducts(cat.id);
+        });
 
         if (groupCategories.length > 0) {
             groupCategories.sort((a, b) => a.title.localeCompare(b.title));
@@ -761,8 +784,9 @@
             let dropdownContentHTML = '';
 
             groupCategories.forEach(cat => {
-                if (cat.subcategories && cat.subcategories.length > 1) {
-                    const brandsLinks = cat.subcategories
+                const activeSubs = (cat.subcategories || []).filter(sub => this.hasProducts(sub.id));
+                if (activeSubs.length > 1) {
+                    const brandsLinks = activeSubs
                         .map(brand => `<a href="#${brand.id}-section" class="brand-link">${brand.title}</a>`)
                         .join('');
 
@@ -776,32 +800,36 @@
                             </div>
                         </div>`;
                 } 
-                else if (cat.subcategories && cat.subcategories.length === 1) {
-                    dropdownContentHTML += `<a href="#${cat.subcategories[0].id}-section" class="menu-category-direct-link">${cat.title}</a>`;
+                else if (activeSubs.length === 1) {
+                    dropdownContentHTML += `<a href="#${activeSubs[0].id}-section" class="menu-category-direct-link">${cat.title}</a>`;
                 } 
-                else {
+                else if (this.hasProducts(cat.id)) {
                     dropdownContentHTML += `<a href="#${cat.id}-section" class="menu-category-direct-link">${cat.title}</a>`;
                 }
             });
 
-            navLinksHTML += `<div class="dropdown">
-                                <button class="dropbtn">
-                                    ${groupName} <i class="fas fa-caret-down"></i>
-                                </button>
-                                <div class="dropdown-content">
-                                    ${dropdownContentHTML}
-                                </div>
-                             </div>`;
+            if (dropdownContentHTML) {
+                navLinksHTML += `<div class="dropdown">
+                                    <button class="dropbtn">
+                                        ${groupName} <i class="fas fa-caret-down"></i>
+                                    </button>
+                                    <div class="dropdown-content">
+                                        ${dropdownContentHTML}
+                                    </div>
+                                 </div>`;
+            }
         }
     });
 
     API.data.categories.forEach(category => {
         if (category.subcategories && category.subcategories.length > 0) {
-            category.subcategories.sort((a, b) => a.title.localeCompare(b.title));
-            category.subcategories.forEach(sub => {
+            const activeSubs = category.subcategories
+                .filter(sub => this.hasProducts(sub.id))
+                .sort((a, b) => a.title.localeCompare(b.title));
+            activeSubs.forEach(sub => {
                 sectionsHTML += createSectionString(sub.id, sub.title, sub.desc);
             });
-        } else {
+        } else if (this.hasProducts(category.id)) {
             sectionsHTML += createSectionString(category.id, category.title, category.desc);
         }
     });
@@ -829,7 +857,13 @@
 
         const groupCategories = categoryIds.map(id => 
             API.data.categories.find(c => c.id === id)
-        ).filter(item => item !== undefined);
+        ).filter(cat => {
+            if (!cat) return false;
+            if (cat.subcategories && cat.subcategories.length > 0) {
+                return cat.subcategories.some(sub => this.hasProducts(sub.id));
+            }
+            return this.hasProducts(cat.id);
+        });
 
         if (groupCategories.length > 0) {
             groupCategories.sort((a, b) => a.title.localeCompare(b.title));
@@ -837,8 +871,9 @@
             let categoriesHTML = '';
 
             groupCategories.forEach(cat => {
-                if (cat.subcategories && cat.subcategories.length > 1) {
-                    const brandsHTML = cat.subcategories
+                const activeSubs = (cat.subcategories || []).filter(sub => this.hasProducts(sub.id));
+                if (activeSubs.length > 1) {
+                    const brandsHTML = activeSubs
                         .map(brand => `
                             <a href="#${brand.id}-section" class="mobile-sub-link mobile-nav-link">
                                 ${brand.title}
@@ -855,13 +890,13 @@
                             </div>
                         </div>`;
                 } 
-                else if (cat.subcategories && cat.subcategories.length === 1) {
+                else if (activeSubs.length === 1) {
                     categoriesHTML += `
-                        <a href="#${cat.subcategories[0].id}-section" class="mobile-category-direct-link mobile-nav-link">
+                        <a href="#${activeSubs[0].id}-section" class="mobile-category-direct-link mobile-nav-link">
                             ${cat.title}
                         </a>`;
                 } 
-                else {
+                else if (this.hasProducts(cat.id)) {
                     categoriesHTML += `
                         <a href="#${cat.id}-section" class="mobile-category-direct-link mobile-nav-link">
                             ${cat.title}
@@ -905,7 +940,7 @@
                 for (const categoryId in API.data.products) {
                     const grid = document.getElementById(`${categoryId}-grid`);
                     if (grid) {
-                        grid.innerHTML = API.data.products[categoryId].map(item => this.createCardHTML(item)).join('');
+                        grid.innerHTML = API.data.products[categoryId].map(item => this.createCardHTML(item, categoryId)).join('');
                     }
                 }
             },
@@ -918,15 +953,19 @@
             },
 
             openProductModal(card) {
+                const id = card.dataset.id;
                 const name = card.dataset.name;
-                const price = card.dataset.price;
+                const rawPrice = card.dataset.price;
+                const hasPrice = rawPrice !== '' && rawPrice !== undefined && !isNaN(parseFloat(rawPrice));
                 const images = JSON.parse(card.dataset.img || '[]');
-                const product = Store.productMap.get(name);
+                const product = Store.productMap.get(id) || Store.productMap.get(name);
                 
                 document.getElementById("modalTitle").textContent = name;
                 document.getElementById("modalImg").src = images[0] || 'https://placehold.co/400x400/2F2F2F/FFFFFF?text=Imagen+no+disponible';
-                document.getElementById("modalDescriptionText").textContent = product ? product.desc : 'Sin descripción';
-                document.getElementById("modalPriceText").innerHTML = `<strong style='font-size:1.2em;'>Precio: ${this.formatCurrency(parseFloat(price || '0'))}</strong>`;
+                document.getElementById("modalDescriptionText").innerHTML = product && product.desc ? product.desc : 'Sin descripción';
+                document.getElementById("modalPriceText").innerHTML = hasPrice
+                    ? `<strong style='font-size:1.2em;'>Precio: ${this.formatCurrency(parseFloat(rawPrice))}</strong>`
+                    : `<strong style='font-size:1.2em;'>Precio: Consultar</strong>`;
                 document.getElementById("modalWhatsappBtn").href = `https://wa.me/${API.getPhoneNumber()}?text=${encodeURIComponent(`Hola, quisiera consultar sobre el producto: ${name}`)}`;
                 this.toggleModal(this.elements.productModal, true);
             },
@@ -1006,7 +1045,7 @@
                 if (searchWords.length === 0) {
                     this.elements.suggestionsBox.style.display = 'none';
                     document.querySelectorAll('.cards-grid').forEach(grid => {
-                        grid.style.style.display = 'grid';
+                        grid.style.display = 'grid';
                         if (grid.previousElementSibling) grid.previousElementSibling.style.display = 'block';
                         grid.querySelectorAll('.card').forEach(c => c.style.display = 'flex');
                     });
@@ -1032,10 +1071,11 @@
 
                     // Filtramos cada tarjeta de producto de forma inteligente
                     grid.querySelectorAll('.card').forEach(card => {
+                        const productId = card.dataset.id || '';
                         const productName = card.dataset.name || '';
                         
                         // Intentamos recuperar el objeto original del mapa para leer descripción o variaciones ocultas
-                        const productData = Store.productMap.get(productName);
+                        const productData = Store.productMap.get(productId) || Store.productMap.get(productName);
                         
                         // Consolidamos toda la información del producto en una sola cadena de texto normalizada
                         let searchableText = productName;
@@ -1101,7 +1141,12 @@
                 
                 for (const categoryId in API.data.products) {
                     API.data.products[categoryId].forEach(product => {
-                        Store.productMap.set(product.name, product);
+                        const productId = product.id || `${categoryId}::${product.name}`;
+                        product.id = productId;
+                        Store.productMap.set(productId, product);
+                        if (!Store.productMap.has(product.name)) {
+                            Store.productMap.set(product.name, product);
+                        }
                         Store.productList.push(product);
                     });
                 }
@@ -1132,11 +1177,12 @@
                             const input = card.querySelector('.quantity-input');
                             if(input){
                                 let currentValue = parseInt(input.value, 10);
+                                const productId = card.dataset.id;
                                 const productName = card.dataset.name;
                                 const productPrice = parseFloat(card.dataset.price || '0');
                                 const productImg = JSON.parse(card.dataset.img || '[]');
                                 
-                                const productObj = { name: productName, price: productPrice, img: productImg };
+                                const productObj = { id: productId, name: productName, price: productPrice, img: productImg };
 
                                 if (e.target.matches('.increase-qty')) {
                                     input.value = currentValue + 1;
@@ -1146,9 +1192,9 @@
                                 } 
                                 else if (e.target.matches('.decrease-qty') && currentValue > 0) {
                                     input.value = currentValue - 1;
-                                    const itemInCart = Store.getProductInCart(productName);
+                                    const itemInCart = Store.getProductInCart(productId, productName);
                                     if (itemInCart) {
-                                        Store.updateQuantity(productName, itemInCart.quantity - 1);
+                                        Store.updateQuantity(itemInCart.product.id || productName, itemInCart.quantity - 1);
                                     }
                                     UI.updateCartCounter();
                                 }
@@ -1172,12 +1218,12 @@
                 UI.elements.cartModal.addEventListener('click', (e) => {
                     const cartItem = e.target.closest('.cart-item');
                     if (!cartItem) return;
-                    const productName = cartItem.dataset.name;
+                    const productKey = cartItem.dataset.id || cartItem.dataset.name;
                     const input = cartItem.querySelector('.quantity-input');
                     if(!input) return;
                     let quantity = parseInt(input.value, 10);
-                    if (e.target.matches('.increase-qty')) Store.updateQuantity(productName, quantity + 1);
-                    else if (e.target.matches('.decrease-qty')) Store.updateQuantity(productName, quantity - 1);
+                    if (e.target.matches('.increase-qty')) Store.updateQuantity(productKey, quantity + 1);
+                    else if (e.target.matches('.decrease-qty')) Store.updateQuantity(productKey, quantity - 1);
                     UI.renderCartItems();
                     UI.updateCartCounter();
                 });
@@ -1187,7 +1233,7 @@
                         const cartItem = e.target.closest('.cart-item');
                         if(!cartItem) return;
                         const newQuantity = parseInt(e.target.value, 10);
-                        Store.updateQuantity(cartItem.dataset.name, newQuantity);
+                        Store.updateQuantity(cartItem.dataset.id || cartItem.dataset.name, newQuantity);
                         UI.renderCartItems();
                         UI.updateCartCounter();
                     }
@@ -1203,7 +1249,7 @@
                             newQuantity = 0;
                         }
                         
-                        Store.updateQuantity(cartItem.dataset.name, newQuantity);
+                        Store.updateQuantity(cartItem.dataset.id || cartItem.dataset.name, newQuantity);
                         const total = Store.getCartTotal();
                         UI.elements.cartTotal.textContent = `Total: ${UI.formatCurrency(total)}`;
                         UI.updateCartCounter();

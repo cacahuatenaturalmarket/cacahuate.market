@@ -7,12 +7,8 @@
       "categories": [
         "aceites",
         "alimentos",
-        "cafe",
         "especias-y-condimentos",
         "fideos-integrales",
-        "harinas",
-        "legumbres-y-cereales",
-        "panificados",
         "premezclas-rebozadores",
         "salsas-aderezos-organicos",
         "yerba-mate"
@@ -67,15 +63,7 @@
       "id": "higiene-cosmetica",
       "title": "Higiene y Cosmética",
       "categories": [
-        "cuidado-personal",
         "pastas-dentales"
-      ]
-    },
-    {
-      "id": "salud-y-bienestar",
-      "title": "Otros",
-      "categories": [
-        "salud-y-bienestar"
       ]
     }
   ],
@@ -460,23 +448,6 @@
       "subcategories": []
     },
     {
-      "id": "panificados",
-      "title": "Panificados",
-      "desc": "Panes de molde saludables, integrales y multicereal, ideales para una dieta equilibrada.",
-      "subcategories": [
-        {
-          "id": "d&d-pan",
-          "title": "D&D",
-          "desc": "Panes de molde saludables, integrales y multicereal, ideales para una dieta equilibrada."
-        },
-        {
-          "id": "smams-pan",
-          "title": "Smams",
-          "desc": "Panes de molde sin gluten, suaves y versátiles."
-        }
-      ]
-    },
-    {
       "id": "pastas-dentales",
       "title": "Pastas Dentales",
       "desc": "Cuidado bucal ayurvédico con ingredientes naturales para una sonrisa sana y radiante.",
@@ -497,11 +468,6 @@
           "id": "delicel",
           "title": "Delicel",
           "desc": "Premezclas y rebozadores libres de gluten para preparaciones dulces y saladas."
-        },
-        {
-          "id": "premezclas-dicomere",
-          "title": "Dicomere",
-          "desc": "Premezclas proteicas integrales y Sin TACC"
         },
         {
           "id": "panko",
@@ -640,11 +606,6 @@
           "id": "natural-whey",
           "title": "Natural Whey",
           "desc": "Suplementos puros para potenciar tu rendimiento y bienestar."
-        },
-        {
-          "id": "suplementos-original-green",
-          "title": "Original Green",
-          "desc": "Bienestar puro, directamente de la naturaleza."
         },
         {
           "id": "suplementos-pgn",
@@ -3189,7 +3150,6 @@
         "price": 5200
       }
     ],
-    "d&d-pan": [],
     "crelech": [
       {
         "name": "Alfajor Light Crelech (32g)",
@@ -3297,7 +3257,6 @@
         "price": 1500
       }
     ],
-    "smams-pan": [],
     "integra": [
       {
         "name": "Barra Base Chocolate #Maní_Arándanos (41g)",
@@ -5107,7 +5066,6 @@
         "stock": true
       }
     ],
-    "premezclas-dicomere": [],
     "copani": [
       {
         "name": "Barra de Chocolate 100% Cacao - 63g",
