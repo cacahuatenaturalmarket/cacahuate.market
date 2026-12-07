@@ -596,6 +596,7 @@
                 const mainImage = images.length > 0 ? images[0] : '';
                 const safeId = this.escapeHtmlAttr(productId);
                 const safeName = this.escapeHtmlAttr(item.name);
+                const safeCategory = this.escapeHtmlAttr(item.categoryLabel || '');
                 const safeImages = this.escapeHtmlAttr(JSON.stringify(images));
 
                 const hasStock = item.stock !== false; 
@@ -633,7 +634,7 @@
                     imageGalleryHtml = '<div class="image-wrapper"><img src="' + mainImage + '" alt="' + safeName + '" loading="lazy" decoding="async"></div>';
                 }
 
-                return '<div class="card fade-in ' + stockClass + '" data-id="' + safeId + '" data-name="' + safeName + '" data-price="' + (hasValidPrice ? parsedPrice : '') + '" data-img="' + safeImages + '">' +
+                return '<div class="card fade-in ' + stockClass + '" data-id="' + safeId + '" data-name="' + safeName + '" data-category="' + safeCategory + '" data-price="' + (hasValidPrice ? parsedPrice : '') + '" data-img="' + safeImages + '">' +
                        stockBadge +
                        imageGalleryHtml +
                        '<div class="card-content">' +
@@ -670,7 +671,8 @@
                         const mainImage = Array.isArray(item.product.img) ? item.product.img[0] : item.product.img;
                         const itemKey = this.escapeHtmlAttr(item.product.id || item.product.name);
                         const safeTitle = this.escapeHtmlAttr(item.product.name);
-                        return `<div class="cart-item" data-id="${itemKey}" data-name="${safeTitle}"><img src="${mainImage}" alt="${safeTitle}"><div class="cart-item-info"><h4>${item.product.name}</h4><span>${this.formatCurrency(item.product.price || 0)}</span></div><div class="quantity-selector"><button class="quantity-btn decrease-qty">-</button><input type="number" class="quantity-input" value="${item.quantity}" min="0" name="cart-quantity"><button class="quantity-btn increase-qty">+</button></div></div>`;
+                        const catLabel = item.product.categoryLabel ? `<small style="display:block; font-size:0.78rem; color:var(--naranja-cacahuate); opacity:0.85; margin-bottom:2px;">${item.product.categoryLabel}</small>` : '';
+                        return `<div class="cart-item" data-id="${itemKey}" data-name="${safeTitle}"><img src="${mainImage}" alt="${safeTitle}"><div class="cart-item-info"><h4>${item.product.name}</h4>${catLabel}<span>${this.formatCurrency(item.product.price || 0)}</span></div><div class="quantity-selector"><button class="quantity-btn decrease-qty">-</button><input type="number" class="quantity-input" value="${item.quantity}" min="0" name="cart-quantity"><button class="quantity-btn increase-qty">+</button></div></div>`;
                     }).join('');
                     
                     const total = Store.getCartTotal();
@@ -711,7 +713,8 @@
                         productList += `📦 *PRODUCTOS:* \n`;
                         
                         Store.state.cart.forEach(item => {
-                            productList += `- ${item.product.name} (x${item.quantity}) = ${this.formatCurrency(item.product.price * item.quantity)}\n`;
+                            const catTag = item.product.categoryLabel ? ` [${item.product.categoryLabel}]` : '';
+                            productList += `- ${item.product.name}${catTag} (x${item.quantity}) = ${this.formatCurrency(item.product.price * item.quantity)}\n`;
                         });
                         
                         productList += `\n==================================\n`;
@@ -1015,11 +1018,19 @@
                     const item = document.createElement('div');
                     item.className = 'suggestion-item';
                     const imgUrl = (Array.isArray(product.img) && product.img.length > 0) ? product.img[0] : 'https://placehold.co/50x50?text=IMG';
-                    item.innerHTML = `<img src="${imgUrl}" alt="miniatura"><span>${product.name}</span>`;
+                    const catBadge = product.categoryLabel ? `<small style="display:block; font-size:0.78em; opacity:0.75;">${product.categoryLabel}</small>` : '';
+                    item.innerHTML = `<img src="${imgUrl}" alt="miniatura"><div style="display:flex; flex-direction:column;"><span>${product.name}</span>${catBadge}</div>`;
                     item.addEventListener('click', () => {
                         this.elements.globalSearchInput.value = product.name;
                         box.style.display = 'none';
-                        this.handleSearch(true);
+                        this.handleSearch(false);
+                        const exactCard = Array.from(document.querySelectorAll('.card')).find(c => c.dataset.id === product.id);
+                        if (exactCard) {
+                            setTimeout(() => {
+                                const y = exactCard.getBoundingClientRect().top + window.pageYOffset - 120;
+                                window.scrollTo({ top: y, behavior: 'smooth' });
+                            }, 100);
+                        }
                     });
                     box.appendChild(item);
                 });
@@ -1080,7 +1091,7 @@
                         // Consolidamos toda la información del producto en una sola cadena de texto normalizada
                         let searchableText = productName;
                         if (productData) {
-                            searchableText += ' ' + (productData.desc || '') + ' ' + (productData.brand || '');
+                            searchableText += ' ' + (productData.desc || '') + ' ' + (productData.brand || '') + ' ' + (productData.categoryLabel || '');
                         }
                         const productInfoNormalized = this.normalizeText(searchableText);
 
@@ -1107,7 +1118,8 @@
                     const suggestions = Store.productList.filter(product => {
                         const nameNormalized = this.normalizeText(product.name);
                         const descNormalized = this.normalizeText(product.desc || '');
-                        const combined = nameNormalized + ' ' + descNormalized;
+                        const catNormalized = this.normalizeText(product.categoryLabel || '');
+                        const combined = nameNormalized + ' ' + descNormalized + ' ' + catNormalized;
                         return searchWords.every(word => combined.includes(word));
                     });
                     this.renderSuggestions(suggestions);
@@ -1135,14 +1147,26 @@
                 if (!dataLoaded) return;
                 Store.loadCart();
                 
-                UI.renderLayout();
-                UI.buildMobileMenu();
-                UI.renderAllProducts();
-                
+                const categoryLabelMap = new Map();
+                (API.data.categories || []).forEach(cat => {
+                    if (cat.subcategories && cat.subcategories.length > 0) {
+                        cat.subcategories.forEach(sub => {
+                            const label = sub.title.toLowerCase().startsWith(cat.title.toLowerCase())
+                                ? sub.title
+                                : `${cat.title} · ${sub.title}`;
+                            categoryLabelMap.set(sub.id, label);
+                        });
+                    } else {
+                        categoryLabelMap.set(cat.id, cat.title);
+                    }
+                });
+
                 for (const categoryId in API.data.products) {
+                    const label = categoryLabelMap.get(categoryId) || '';
                     API.data.products[categoryId].forEach(product => {
                         const productId = product.id || `${categoryId}::${product.name}`;
                         product.id = productId;
+                        product.categoryLabel = label;
                         Store.productMap.set(productId, product);
                         if (!Store.productMap.has(product.name)) {
                             Store.productMap.set(product.name, product);
@@ -1150,6 +1174,10 @@
                         Store.productList.push(product);
                     });
                 }
+
+                UI.renderLayout();
+                UI.buildMobileMenu();
+                UI.renderAllProducts();
                 
                 UI.updateCartCounter();
                 UI.showMainContent();
@@ -1159,6 +1187,18 @@
             },
 
             setupEventListeners() {
+                // Respaldo automático para cualquier imagen rota (tarjetas, carrito, buscador y modal)
+                document.addEventListener('error', (e) => {
+                    const img = e.target;
+                    if (img && img.tagName === 'IMG' && !img.dataset.fallbackApplied) {
+                        img.dataset.fallbackApplied = '1';
+                        img.src = 'web-app-manifest-192x192.png';
+                        img.style.objectFit = 'contain';
+                        img.style.padding = '15px';
+                        img.style.opacity = '0.85';
+                    }
+                }, true);
+
                 document.body.addEventListener('click', (e) => {
                     const card = e.target.closest('.card');
                     if (card) {
@@ -1179,10 +1219,11 @@
                                 let currentValue = parseInt(input.value, 10);
                                 const productId = card.dataset.id;
                                 const productName = card.dataset.name;
+                                const productCategory = card.dataset.category || '';
                                 const productPrice = parseFloat(card.dataset.price || '0');
                                 const productImg = JSON.parse(card.dataset.img || '[]');
                                 
-                                const productObj = { id: productId, name: productName, price: productPrice, img: productImg };
+                                const productObj = { id: productId, name: productName, categoryLabel: productCategory, price: productPrice, img: productImg };
 
                                 if (e.target.matches('.increase-qty')) {
                                     input.value = currentValue + 1;
