@@ -186,6 +186,7 @@ header.store-header {
 .header-actions {
     display: flex;
     align-items: center;
+    flex-wrap: wrap;
     gap: 10px;
 }
 
@@ -211,6 +212,12 @@ header.store-header {
 
 .header-pill-link i {
     color: var(--naranja-cacahuate);
+    .header-instagram-link i {
+    color: #E1306C;
+    font-size: 0.95rem;
+}
+
+
 }
 
 .header-cart-btn {
@@ -1173,9 +1180,10 @@ main#main-content {
 }
 
 /* =========================================
-   7. BOTONES FLOTANTES (WHATSAPP Y VOLVER ARRIBA)
+   7. BOTONES FLOTANTES (WHATSAPP-INSTAGRAM Y VOLVER ARRIBA)
    ========================================= */
 .whatsapp-direct-btn,
+.instagram-direct-btn,
 .scroll-to-top-btn {
     position: fixed;
     right: 16px;
@@ -1188,7 +1196,7 @@ main#main-content {
     align-items: center;
     justify-content: center;
     box-shadow: var(--sombra-md);
-    transition: transform var(--transicion), bottom 0.28s ease, opacity var(--transicion);
+    transition: transform var(--transicion), bottom 0.28s ease, opacity var(--transicion), filter var(--transicion);
 }
 
 .whatsapp-direct-btn {
@@ -1203,8 +1211,20 @@ main#main-content {
     background: var(--verde-whatsapp-hover);
 }
 
-.scroll-to-top-btn {
+.instagram-direct-btn {
     bottom: 74px;
+    background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%);
+    color: var(--blanco-puro);
+    font-size: 1.45rem;
+}
+
+.instagram-direct-btn:hover {
+    transform: scale(1.08);
+    filter: brightness(1.08);
+}
+
+.scroll-to-top-btn {
+    bottom: 130px;
     background: var(--fondo-tarjeta);
     border: 1px solid var(--borde-fuerte);
     color: var(--naranja-cacahuate);
@@ -1227,8 +1247,12 @@ body.has-sticky-order .whatsapp-direct-btn {
     bottom: 84px;
 }
 
-body.has-sticky-order .scroll-to-top-btn {
+body.has-sticky-order .instagram-direct-btn {
     bottom: 140px;
+}
+
+body.has-sticky-order .scroll-to-top-btn {
+    bottom: 196px;
 }
 
 /* =========================================
@@ -1810,15 +1834,33 @@ footer a {
         font-size: 0.85rem;
     }
 
-    .whatsapp-direct-btn,
+   .whatsapp-direct-btn,
+    .instagram-direct-btn,
     .scroll-to-top-btn {
         width: 42px;
         height: 42px;
         right: 12px;
     }
 
-    .whatsapp-direct-btn {
+    .whatsapp-direct-btn,
+    .instagram-direct-btn {
         font-size: 1.35rem;
+    }
+
+    .instagram-direct-btn {
+        bottom: 68px;
+    }
+
+    .scroll-to-top-btn {
+        bottom: 118px;
+    }
+
+    body.has-sticky-order .instagram-direct-btn {
+        bottom: 134px;
+    }
+
+    body.has-sticky-order .scroll-to-top-btn {
+        bottom: 184px;
     }
 
     .modal {
