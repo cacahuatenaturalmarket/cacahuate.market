@@ -697,14 +697,6 @@
         "price": 3000
       },
       {
-        "name": "Caramelos de Fresa Party Beck Candy 100grs",
-        "img": [
-          "https://http2.mlstatic.com/D_NQ_NP_912010-MLA84872807722_052025-O.webp"
-        ],
-        "desc": "Disfruta del sabor clásico e intenso de los caramelos duros de fresa con esta bolsa de Party Beck Candy, ideal para compartir en fiestas, eventos o para tener siempre a mano en tu casa u oficina. Estos caramelos se destacan por ser libres de gluten (Sin T.A.C.C.) y contar con certificación Kosher, lo que los hace aptos para una mayor variedad de consumidores. Su envoltura individual los mantiene frescos y listos para disfrutar en cualquier momento, ofreciendo una dulce y tradicional golosina para satisfacer un antojo. Es una opción perfecta para rellenar piñatas y dulceros.",
-        "price": 3000
-      },
-      {
         "name": "Caramelos de Jengibre Party Beck Candy 100grs",
         "img": [
           "https://http2.mlstatic.com/D_NQ_NP_906169-MLA80687952580_112024-O.webp"
@@ -1804,14 +1796,6 @@
         "price": 1500
       },
       {
-        "name": "Peras 100grs",
-        "img": [
-          "https://i.imgur.com/oc9v5lP.jpeg"
-        ],
-        "desc": "Suavidad y dulzura en cada rebanada. Una deliciosa fuente de fibra dietética que contribuye a tu bienestar digestivo. Ideales como snack ligero o para endulzar tus ensaladas.",
-        "price": 2500
-      },
-      {
         "name": "Tomate 100grs",
         "img": [
           "https://i.imgur.com/agIK3xE.jpeg"
@@ -2767,30 +2751,6 @@
       }
     ],
     "dietetica-integral": [
-      {
-        "name": "Fideos al Huevo Dietética Integral",
-        "img": [
-          "https://i.ibb.co/QjNxsjDV/DT-INTEGRAL-HUEVO.png"
-        ],
-        "desc": "Descubre el sabor clásico y reconfortante de la pasta casera con los Fideos al Huevo de Dietética Integral. Elaborados con ingredientes 100% naturales, estos fideos se distinguen por su textura suave y su color dorado, característicos de la pasta al huevo de alta calidad. Su fórmula, muy baja en sodio y sin conservantes, los convierte en una opción saludable para toda la familia. Son la base perfecta para tus platos de pasta favoritos, desde una simple salsa de tomate hasta preparaciones más elaboradas, aportando siempre un sabor y una consistencia superiores que marcan la diferencia.",
-        "price": 3500
-      },
-      {
-        "name": "Fideos con Espinaca Dietética Integral",
-        "img": [
-          "https://i.ibb.co/Y4Tj8jf5/DT-INTEGRAL-ESPINACA.png"
-        ],
-        "desc": "Disfruta de una alternativa más nutritiva y sabrosa a la pasta tradicional con los Fideos con Espinaca de Dietética Integral. Elaborados con ingredientes 100% naturales, estos fideos incorporan las bondades de la espinaca, aportando un extra de vitaminas y un atractivo color a tus platos. Se destacan por ser muy bajos en sodio y no contener conservantes, convirtiéndose en una opción ideal para quienes buscan cuidar su alimentación y seguir una dieta más saludable. Su delicado sabor combina a la perfección con una gran variedad de salsas, desde las más ligeras a base de vegetales hasta las más cremosas.",
-        "price": 3500
-      },
-      {
-        "name": "Fideos con Morrón Dietética Integral",
-        "img": [
-          "https://i.ibb.co/9kyhyDhJ/DT-INTEGRAL-MORRON.png"
-        ],
-        "desc": "Añade un toque de sabor y color a tus comidas con los Fideos con Morrón de Dietética Integral, una propuesta original y deliciosa. Esta pasta, elaborada con ingredientes 100% naturales, incorpora el suave y característico dulzor del morrón (pimiento rojo), ofreciendo una base perfecta para platos creativos. Su fórmula, muy baja en sodio y sin conservantes, garantiza una opción saludable y ligera. Son ideales para combinar con salsas suaves, salteados de vegetales o simplemente con un chorrito de aceite de oliva, permitiendo que el sutil sabor del morrón sea el protagonista.",
-        "price": 3500
-      },
       {
         "name": "Fideos Integrales Dietética Integral",
         "img": [
