@@ -5,6 +5,8 @@ node_modules/
 admin.html
 actualizar_precios.js
 agregar_productos.js
+auditar_imagenes.js
+descargar_imagenes.js
 generar_lista_precios.js
 limpiar_catalogo.js
 limpieza_total.js
@@ -13,7 +15,9 @@ ver_categorias.js
 verificar_nombres.js
 
 # Archivos temporales y respaldos
+imagenes_rotas.csv
 nuevos_productos.json
 precios_nuevos.csv
 productos.backup.json
+productos.backup-imagenes.json
 reporte_errores.csv

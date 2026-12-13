@@ -1,5 +1,6 @@
 {
   "dependencies": {
-    "iconv-lite": "^0.7.3"
+    "iconv-lite": "^0.7.3",
+    "sharp": "^0.35.6"
   }
 }
