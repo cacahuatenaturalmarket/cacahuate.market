@@ -69,6 +69,10 @@
   ],
   "categories": [
     {
+      "id": "especial-fiestas",
+      "title": "Especial Fiestas"
+    },
+    {
       "id": "aceites",
       "title": "Aceites",
       "subcategories": [
@@ -5509,6 +5513,48 @@
         ],
         "stock": true,
         "price": 2200
+      }
+    ],
+    "especial-fiestas": [
+      {
+        "name": "Bandeja Salada Navideña",
+        "price": 9500,
+        "desc": "Ideal para compartir en estas fiestas. Incluye: Maní tostado salado, Mix salado, Maíz frito clásico, Maíz frito mostaza y miel, Maní japonés y Maní sabor pizza. (Precio Efectivo $9.500 · Transferencia $11.500).",
+        "img": [
+          "img/productos/especial-fiestas-bandeja-salada.webp"
+        ],
+        "stock": true
+      },
+      {
+        "name": "Bandeja Mixta Navideña",
+        "price": 14000,
+        "desc": "Dulzura y variedad en una sola bandeja. Incluye: Rocklets, Marroc, Cereal de chocolate, Garrapiñada, Mix premium y Mix Cacahuate. (Precio Efectivo $14.000 · Transferencia $16.500).",
+        "img": [
+          "img/productos/especial-fiestas-bandeja-mixta.webp"
+        ],
+        "stock": true
+      },
+      {
+        "name": "Bandeja Especial Navideña",
+        "price": 17500,
+        "desc": "Dulzura y sabor en una sola bandeja. Incluye: Rocklets, Bananita con chocolate, Maní con chocolate, Almendra con chocolate, Cereal de chocolate y Marroc. (Precio Efectivo $17.500 · Transferencia $19.500).",
+        "img": [
+          "img/productos/especial-fiestas-bandeja-especial.webp"
+        ],
+        "stock": true
+      },
+      {
+        "name": "Pan Dulce Mylen Edición Limitada",
+        "price": 3600,
+        "desc": "Edición Limitada Mylen 1995. Tradición y sabor en cada porción. Elegí tu variedad: Chips de Chocolate (360g) o Con Frutas (400g).",
+        "variants": [
+          "Chips de Chocolate (360g)",
+          "Con Frutas (400g)"
+        ],
+        "img": [
+          "img/productos/especial-fiestas-pan-dulce-mylen.webp"
+        ],
+        "stock": true
       }
     ]
   }

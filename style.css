@@ -2225,3 +2225,41 @@ body.tema-navidad .xmas-footer-greeting {
         animation: none;
     }
 }
+
+/* =========================================
+   SELECTOR DE VARIANTES (EJ. PAN DULCE 2 EN 1)
+   ========================================= */
+.variant-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+}
+
+.variant-pill {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid var(--borde-fuerte);
+    color: var(--texto-claro);
+    padding: 5px 11px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background var(--transicion), border-color var(--transicion), color var(--transicion);
+}
+
+.variant-pill:hover {
+    border-color: var(--naranja-cacahuate);
+    color: var(--naranja-cacahuate);
+}
+
+.variant-pill.active {
+    background: var(--naranja-cacahuate);
+    border-color: var(--naranja-cacahuate);
+    color: #141414;
+}
+
+.modal-actions-row {
+    flex-direction: column;
+    align-items: stretch;
+}

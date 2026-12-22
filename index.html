@@ -31,7 +31,7 @@
 
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Merriweather:wght@700;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-    <link rel="stylesheet" href="style.css?v=20261209">
+    <link rel="stylesheet" href="style.css?v=20261222">
     <link rel="icon" type="image/png" href="favicon-96x96.png" sizes="96x96" />
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
     <link rel="shortcut icon" href="favicon.ico" />
@@ -294,6 +294,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // 18 categorías simples con ícono temático (100% compatible con productos.json)
     const DISPLAY_CATEGORIES = [
+        { id: 'especial-fiestas', xmasTag: '🎄 Edición Limitada', title: 'Especial Fiestas', icon: 'fa-gifts', sources: ['especial-fiestas'] },
         { id: 'frutos-secos-mix', xmasTag: '🎄 Ideal Fiestas', title: 'Frutos Secos y Mix', icon: 'fa-bowl-food', sources: ['frutos-secos', 'mix-frutos-secos', 'frutas'] },
         { id: 'avena-harinas', title: 'Avena, Harinas y Premezclas', icon: 'fa-wheat-awn', sources: ['harinas-y-avenas', 'premezclas-rebozadores'] },
         { id: 'semillas', title: 'Semillas', icon: 'fa-seedling', sources: ['semillas'] },
@@ -401,6 +402,23 @@ document.addEventListener('DOMContentLoaded', () => {
         productMap: new Map(),
         productList: [],
         activeModalProductId: null,
+        selectedVariants: new Map(),
+
+        getSelectedVariant(prod) {
+            if (!prod || !Array.isArray(prod.variants) || prod.variants.length === 0) return '';
+            return this.selectedVariants.get(prod.id) || prod.variants[0];
+        },
+        resolveCartProduct(prod) {
+            const variant = this.getSelectedVariant(prod);
+            if (!variant) return prod;
+            return {
+                ...prod,
+                id: `${prod.id}::${variant}`,
+                name: `${prod.name} (${variant})`,
+                baseId: prod.id,
+                variant
+            };
+        },
 
         loadCart() {
             try {
@@ -550,8 +568,23 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
             });
 
-            // Reconciliar carrito guardado
+           // Reconciliar carrito guardado (incluye variantes)
             this.state.cart = this.state.cart.map(entry => {
+                if (entry.product && entry.product.baseId && entry.product.variant) {
+                    const baseFresh = this.productMap.get(entry.product.baseId);
+                    if (baseFresh) {
+                        return {
+                            product: {
+                                ...baseFresh,
+                                id: `${baseFresh.id}::${entry.product.variant}`,
+                                name: `${baseFresh.name} (${entry.product.variant})`,
+                                baseId: baseFresh.id,
+                                variant: entry.product.variant
+                            },
+                            quantity: entry.quantity
+                        };
+                    }
+                }
                 const fresh = this.productMap.get(entry.product.id) || this.productMap.get(entry.product.name);
                 return fresh ? { product: fresh, quantity: entry.quantity } : entry;
             });
@@ -578,7 +611,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 stock: raw.stock !== false,
                 img: imgArr.length > 0 ? imgArr : [FALLBACK_IMG],
                 brandTitle: brandTitle || '',
-                categoryLabel: categoryLabel || ''
+                categoryLabel: categoryLabel || '',
+                variants: Array.isArray(raw.variants) ? raw.variants.filter(Boolean) : []
             };
             prod.dietTags = Utils.detectDietTags(prod);
             prod.searchBlob = Utils.normalize(
@@ -747,8 +781,18 @@ document.addEventListener('DOMContentLoaded', () => {
             return `<button type="button" class="add-to-cart-btn"><i class="fas fa-plus"></i> Agregar</button>`;
         },
 
+      buildVariantsHtml(prod) {
+            if (!prod.variants || prod.variants.length === 0) return '';
+            const selected = Store.getSelectedVariant(prod);
+            return `<div class="variant-pills" role="group" aria-label="Elegir variedad">${prod.variants.map(v => {
+                const active = v === selected ? ' active' : '';
+                return `<button type="button" class="variant-pill${active}" data-variant="${Utils.escapeAttr(v)}">${Utils.escapeAttr(v)}</button>`;
+            }).join('')}</div>`;
+        },
+
         buildProductRowHtml(prod) {
-            const qty = Store.getQuantity(prod.id, prod.name);
+            const cartProd = Store.resolveCartProduct(prod);
+            const qty = Store.getQuantity(cartProd.id, cartProd.name);
             const safeId = Utils.escapeAttr(prod.id);
             const safeName = Utils.escapeAttr(prod.name);
             const mainImg = Utils.escapeAttr(prod.img[0]);
@@ -776,6 +820,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         <h4>${Utils.escapeAttr(prod.name)}</h4>
                         ${prod.plainDesc ? `<p class="description">${Utils.escapeAttr(prod.plainDesc)}</p>` : ''}
                         <p class="card-price">${prod.hasValidPrice ? Utils.formatCurrency(prod.price) : 'Consultar'}</p>
+                        ${this.buildVariantsHtml(prod)}
                     </div>
                     <div class="row-action-col">
                         <div class="card-action-slot">${this.buildActionHtml(prod, qty)}</div>
@@ -873,19 +918,24 @@ document.addEventListener('DOMContentLoaded', () => {
             this.el.suggestionsBox.style.display = 'block';
         },
 
-        syncProductUI(productId) {
+     syncProductUI(productId) {
             const prod = Store.productMap.get(productId);
             if (!prod) return;
-            const qty = Store.getQuantity(prod.id, prod.name);
+            const cartProd = Store.resolveCartProduct(prod);
+            const qty = Store.getQuantity(cartProd.id, cartProd.name);
+            const selected = Store.getSelectedVariant(prod);
 
             document.querySelectorAll(`.product-row[data-id="${CSS.escape(prod.id)}"]`).forEach(row => {
                 row.classList.toggle('in-cart', qty > 0);
                 const slot = row.querySelector('.card-action-slot');
                 if (slot) slot.innerHTML = this.buildActionHtml(prod, qty);
+                row.querySelectorAll('.variant-pill').forEach(b => {
+                    b.classList.toggle('active', b.dataset.variant === selected);
+                });
             });
 
             if (Store.activeModalProductId === prod.id && this.el.productModal.classList.contains('open')) {
-                this.el.modalActionSlot.innerHTML = this.buildActionHtml(prod, qty);
+                this.el.modalActionSlot.innerHTML = this.buildVariantsHtml(prod) + this.buildActionHtml(prod, qty);
             }
         },
 
@@ -893,7 +943,8 @@ document.addEventListener('DOMContentLoaded', () => {
             document.querySelectorAll('.product-row').forEach(row => {
                 const prod = Store.productMap.get(row.dataset.id);
                 if (!prod) return;
-                const qty = Store.getQuantity(prod.id, prod.name);
+                const cartProd = Store.resolveCartProduct(prod);
+                const qty = Store.getQuantity(cartProd.id, cartProd.name);
                 row.classList.toggle('in-cart', qty > 0);
                 const slot = row.querySelector('.card-action-slot');
                 if (slot) slot.innerHTML = this.buildActionHtml(prod, qty);
@@ -924,8 +975,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
         openProductModal(prod) {
             Store.activeModalProductId = prod.id;
-            const qty = Store.getQuantity(prod.id, prod.name);
-
+            const cartProd = Store.resolveCartProduct(prod);
+            const qty = Store.getQuantity(cartProd.id, cartProd.name);
             this.el.modalImg.src = prod.img[0];
             this.el.modalImg.alt = prod.name;
             this.el.modalImg.dataset.fallbackApplied = '';
@@ -947,7 +998,7 @@ document.addEventListener('DOMContentLoaded', () => {
             this.el.modalTitle.textContent = prod.name;
             this.el.modalDesc.innerHTML = prod.desc || 'Sin descripción adicional.';
             this.el.modalPrice.textContent = prod.hasValidPrice ? Utils.formatCurrency(prod.price) : 'Consultar precio';
-            this.el.modalActionSlot.innerHTML = this.buildActionHtml(prod, qty);
+            this.el.modalActionSlot.innerHTML = this.buildVariantsHtml(prod) + this.buildActionHtml(prod, qty);
 
             const consultText = `Hola! Quería consultar por: ${prod.name} (${prod.categoryLabel})`;
             this.el.modalWhatsappBtn.href = `https://wa.me/${API.getPhoneNumber()}?text=${encodeURIComponent(consultText)}`;
@@ -1236,30 +1287,38 @@ document.addEventListener('DOMContentLoaded', () => {
                     }
                     return;
                 }
-
-                const row = e.target.closest('.product-row');
+                 const row = e.target.closest('.product-row');
                 if (!row) return;
                 const prod = Store.productMap.get(row.dataset.id);
                 if (!prod) return;
 
+                const variantBtn = e.target.closest('.variant-pill');
+                if (variantBtn) {
+                    Store.selectedVariants.set(prod.id, variantBtn.dataset.variant);
+                    UI.syncProductUI(prod.id);
+                    return;
+                }
+
+                const cartProd = Store.resolveCartProduct(prod);
+
                 if (e.target.closest('.add-to-cart-btn')) {
-                    Store.setQuantity(prod, 1);
+                    Store.setQuantity(cartProd, 1);
                     UI.syncProductUI(prod.id);
                     UI.updateOrderBars();
                     UI.pulseCart();
-                    UI.showToast(`<i class="fas fa-check-circle"></i> Agregado: ${Utils.escapeAttr(prod.name)}`);
+                    UI.showToast(`<i class="fas fa-check-circle"></i> Agregado: ${Utils.escapeAttr(cartProd.name)}`);
                     return;
                 }
 
                 if (e.target.matches('.increase-qty')) {
-                    Store.setQuantity(prod, Store.getQuantity(prod.id, prod.name) + 1);
+                    Store.setQuantity(cartProd, Store.getQuantity(cartProd.id, cartProd.name) + 1);
                     UI.syncProductUI(prod.id);
                     UI.updateOrderBars();
                     return;
                 }
 
                 if (e.target.matches('.decrease-qty')) {
-                    Store.setQuantity(prod, Store.getQuantity(prod.id, prod.name) - 1);
+                    Store.setQuantity(cartProd, Store.getQuantity(cartProd.id, cartProd.name) - 1);
                     UI.syncProductUI(prod.id);
                     UI.updateOrderBars();
                     return;
@@ -1281,20 +1340,29 @@ document.addEventListener('DOMContentLoaded', () => {
             UI.el.modalActionSlot.addEventListener('click', (e) => {
                 const prod = Store.productMap.get(Store.activeModalProductId);
                 if (!prod) return;
-                const current = Store.getQuantity(prod.id, prod.name);
+
+                const variantBtn = e.target.closest('.variant-pill');
+                if (variantBtn) {
+                    Store.selectedVariants.set(prod.id, variantBtn.dataset.variant);
+                    UI.syncProductUI(prod.id);
+                    return;
+                }
+
+                const cartProd = Store.resolveCartProduct(prod);
+                const current = Store.getQuantity(cartProd.id, cartProd.name);
 
                 if (e.target.closest('.add-to-cart-btn')) {
-                    Store.setQuantity(prod, 1);
+                    Store.setQuantity(cartProd, 1);
                     UI.syncProductUI(prod.id);
                     UI.updateOrderBars();
                     UI.pulseCart();
-                    UI.showToast(`<i class="fas fa-check-circle"></i> Agregado: ${Utils.escapeAttr(prod.name)}`);
+                    UI.showToast(`<i class="fas fa-check-circle"></i> Agregado: ${Utils.escapeAttr(cartProd.name)}`);
                 } else if (e.target.matches('.increase-qty')) {
-                    Store.setQuantity(prod, current + 1);
+                    Store.setQuantity(cartProd, current + 1);
                     UI.syncProductUI(prod.id);
                     UI.updateOrderBars();
                 } else if (e.target.matches('.decrease-qty')) {
-                    Store.setQuantity(prod, current - 1);
+                    Store.setQuantity(cartProd, current - 1);
                     UI.syncProductUI(prod.id);
                     UI.updateOrderBars();
                 }
@@ -1304,19 +1372,21 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (UI.el.modalImg.src) UI.openZoomModal(UI.el.modalImg.src);
             });
 
-            // Abrir modal de pedido
-            const openCart = () => {
-                UI.renderCartModal();
-                UI.toggleModal(UI.el.cartModal, true);
-            };
-            UI.el.headerCartBtn.addEventListener('click', openCart);
-            UI.el.stickyOrderBtn.addEventListener('click', openCart);
+            // Abrir modal de carrito
+            [UI.el.headerCartBtn, UI.el.stickyOpenCartBtn].forEach(btn => {
+                if (!btn) return;
+                btn.addEventListener('click', () => {
+                    UI.renderCartModal();
+                    UI.toggleModal(UI.el.cartModal, true);
+                });
+            });
 
             // Acciones dentro del modal de carrito
             UI.el.cartItemsContainer.addEventListener('click', (e) => {
                 const row = e.target.closest('.cart-item');
                 if (!row) return;
-                const prod = Store.productMap.get(row.dataset.id) || Store.productMap.get(row.dataset.name);
+                const entry = Store.getProductInCart(row.dataset.id, row.dataset.name);
+                const prod = entry ? entry.product : (Store.productMap.get(row.dataset.id) || Store.productMap.get(row.dataset.name));
                 if (!prod) return;
                 const current = Store.getQuantity(prod.id, prod.name);
 
@@ -1327,7 +1397,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 } else {
                     return;
                 }
-                UI.syncProductUI(prod.id);
+                UI.syncProductUI(prod.baseId || prod.id);
                 UI.renderCartModal();
                 UI.updateOrderBars();
             });
@@ -1336,10 +1406,11 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (!e.target.matches('.quantity-input[name="cart-quantity"]')) return;
                 const row = e.target.closest('.cart-item');
                 if (!row) return;
-                const prod = Store.productMap.get(row.dataset.id) || Store.productMap.get(row.dataset.name);
+                const entry = Store.getProductInCart(row.dataset.id, row.dataset.name);
+                const prod = entry ? entry.product : (Store.productMap.get(row.dataset.id) || Store.productMap.get(row.dataset.name));
                 if (!prod) return;
                 Store.setQuantity(prod, parseInt(e.target.value, 10) || 0);
-                UI.syncProductUI(prod.id);
+                UI.syncProductUI(prod.baseId || prod.id);
                 UI.renderCartModal();
                 UI.updateOrderBars();
             });
