@@ -31,7 +31,7 @@
 
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Merriweather:wght@700;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-    <link rel="stylesheet" href="style.css?v=20261222">
+    <link rel="stylesheet" href="style.css?v=20261222b">
     <link rel="icon" type="image/png" href="favicon-96x96.png" sizes="96x96" />
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
     <link rel="shortcut icon" href="favicon.ico" />
@@ -469,10 +469,16 @@ document.addEventListener('DOMContentLoaded', () => {
         getCartCount() {
             return this.state.cart.reduce((sum, item) => sum + item.quantity, 0);
         },
+        getEffectivePrice(prod) {
+            const pm = document.getElementById('paymentMethod');
+            if (pm && pm.value === 'otros' && parseFloat(prod.transferPrice) > 0) {
+                return parseFloat(prod.transferPrice);
+            }
+            return parseFloat(prod.price) || 0;
+        },
         getCartTotal() {
             return this.state.cart.reduce((sum, item) => {
-                const p = parseFloat(item.product.price) || 0;
-                return sum + p * item.quantity;
+                return sum + this.getEffectivePrice(item.product) * item.quantity;
             }, 0);
         },
 
@@ -612,7 +618,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 img: imgArr.length > 0 ? imgArr : [FALLBACK_IMG],
                 brandTitle: brandTitle || '',
                 categoryLabel: categoryLabel || '',
-                variants: Array.isArray(raw.variants) ? raw.variants.filter(Boolean) : []
+                variants: Array.isArray(raw.variants) ? raw.variants.filter(Boolean) : [],
+                transferPrice: parseFloat(raw.transferPrice) || 0
             };
             prod.dietTags = Utils.detectDietTags(prod);
             prod.searchBlob = Utils.normalize(
@@ -819,7 +826,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         </div>
                         <h4>${Utils.escapeAttr(prod.name)}</h4>
                         ${prod.plainDesc ? `<p class="description">${Utils.escapeAttr(prod.plainDesc)}</p>` : ''}
-                        <p class="card-price">${prod.hasValidPrice ? Utils.formatCurrency(prod.price) : 'Consultar'}</p>
+                        <p class="card-price">${prod.hasValidPrice ? (prod.transferPrice ? `<span class="price-dual"><span class="price-efec">Efectivo: ${Utils.formatCurrency(prod.price)}</span> <span class="price-sep">/</span> <span class="price-transf">Transferencia: ${Utils.formatCurrency(prod.transferPrice)}</span></span>` : Utils.formatCurrency(prod.price)) : 'Consultar'}</p>
                         ${this.buildVariantsHtml(prod)}
                     </div>
                     <div class="row-action-col">
@@ -997,7 +1004,11 @@ document.addEventListener('DOMContentLoaded', () => {
                 .join('');
             this.el.modalTitle.textContent = prod.name;
             this.el.modalDesc.innerHTML = prod.desc || 'Sin descripción adicional.';
-            this.el.modalPrice.textContent = prod.hasValidPrice ? Utils.formatCurrency(prod.price) : 'Consultar precio';
+            this.el.modalPrice.innerHTML = prod.hasValidPrice
+           ? (prod.transferPrice
+               ? `<span class="price-dual"><span class="price-efec">Efectivo: ${Utils.formatCurrency(prod.price)}</span> <span class="price-sep">/</span> <span class="price-transf">Transferencia: ${Utils.formatCurrency(prod.transferPrice)}</span></span>`
+               : Utils.formatCurrency(prod.price))
+           : 'Consultar precio';
             this.el.modalActionSlot.innerHTML = this.buildVariantsHtml(prod) + this.buildActionHtml(prod, qty);
 
             const consultText = `Hola! Quería consultar por: ${prod.name} (${prod.categoryLabel})`;
@@ -1041,7 +1052,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         <div class="cart-item-info">
                             <h4>${safeName}</h4>
                             ${catHtml}
-                            <span class="cart-item-price">${Utils.formatCurrency((p.price || 0) * item.quantity)}</span>
+                          <span class="cart-item-price">${Utils.formatCurrency(Store.getEffectivePrice(p) * item.quantity)}</span>
                         </div>
                         <div class="quantity-selector">
                             <button type="button" class="quantity-btn decrease-qty">-</button>
@@ -1088,7 +1099,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             Store.state.cart.forEach(item => {
                 const catTag = item.product.categoryLabel ? ` [${item.product.categoryLabel}]` : '';
-                msg += `- ${item.product.name}${catTag} (x${item.quantity}) = ${Utils.formatCurrency((item.product.price || 0) * item.quantity)}\n`;
+               msg += `- ${item.product.name}${catTag} (x${item.quantity}) = ${Utils.formatCurrency(Store.getEffectivePrice(item.product) * item.quantity)}\n`;
             });
 
             msg += `\n==================================\n`;
@@ -1432,11 +1443,14 @@ document.addEventListener('DOMContentLoaded', () => {
                     document.getElementById('deliveryAddressBlock').style.display =
                         e.target.value === 'envio' ? 'block' : 'none';
                 }
-                if (e.target.id === 'paymentMethod') {
+              if (e.target.id === 'paymentMethod') {
                     document.getElementById('cashChangeBlock').style.display =
                         e.target.value === 'efectivo' ? 'block' : 'none';
                     document.getElementById('transferDataBlock').style.display =
                         e.target.value === 'otros' ? 'block' : 'none';
+                    UI.renderCartModal();
+                    UI.updateOrderBars();
+                    return;
                 }
                 UI.updateCheckoutLink();
             });

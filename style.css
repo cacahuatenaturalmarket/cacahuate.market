@@ -2263,3 +2263,32 @@ body.tema-navidad .xmas-footer-greeting {
     flex-direction: column;
     align-items: stretch;
 }
+
+/* =========================================
+   PRECIO DUAL (EFECTIVO / TRANSFERENCIA)
+   ========================================= */
+.price-dual {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 3px 6px;
+    font-size: 0.86rem;
+    line-height: 1.35;
+}
+
+.price-efec {
+    color: var(--texto-claro);
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.price-sep {
+    color: var(--texto-secundario);
+    opacity: 0.7;
+}
+
+.price-transf {
+    color: #d4d4d4;
+    font-weight: 600;
+    white-space: nowrap;
+}

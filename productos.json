@@ -5519,6 +5519,7 @@
       {
         "name": "Bandeja Salada Navideña",
         "price": 9500,
+        "transferPrice": 11500,
         "desc": "Ideal para compartir en estas fiestas. Incluye: Maní tostado salado, Mix salado, Maíz frito clásico, Maíz frito mostaza y miel, Maní japonés y Maní sabor pizza. (Precio Efectivo $9.500 · Transferencia $11.500).",
         "img": [
           "img/productos/especial-fiestas-bandeja-salada.webp"
@@ -5528,6 +5529,7 @@
       {
         "name": "Bandeja Mixta Navideña",
         "price": 14000,
+        "transferPrice": 16500,
         "desc": "Dulzura y variedad en una sola bandeja. Incluye: Rocklets, Marroc, Cereal de chocolate, Garrapiñada, Mix premium y Mix Cacahuate. (Precio Efectivo $14.000 · Transferencia $16.500).",
         "img": [
           "img/productos/especial-fiestas-bandeja-mixta.webp"
@@ -5537,6 +5539,7 @@
       {
         "name": "Bandeja Especial Navideña",
         "price": 17500,
+        "transferPrice": 19500,
         "desc": "Dulzura y sabor en una sola bandeja. Incluye: Rocklets, Bananita con chocolate, Maní con chocolate, Almendra con chocolate, Cereal de chocolate y Marroc. (Precio Efectivo $17.500 · Transferencia $19.500).",
         "img": [
           "img/productos/especial-fiestas-bandeja-especial.webp"
